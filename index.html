@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>建築史 - Architecture History</title>
+<meta name="description" content="建築史学習アプリ - 12の様式、40+建築家、60+建造物">
+<meta name="theme-color" content="#0a0a16">
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoi5bu6築5Y+yIiwiZGVzY3JpcHRpb24iOiJBcmNoaXRlY3R1cmUgSGlzdG9yeSBMZWFybmluZyBBcHAiLCJzdGFydF91cmwiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiIzBhMGExNiIsInRoZW1lX2NvbG9yIjoiIzBhMGExNiJ9">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#08081a;--bg2:rgba(18,18,42,.65);--bg3:rgba(26,26,62,.55);--glass:rgba(255,255,255,.04);--glass-border:rgba(255,255,255,.08);--accent:#00b894;--accent2:#00cec9;--accent-glow:rgba(0,184,148,.15);--text:#e8e8f8;--text2:#9090b0;--gold:#fdcb6e;--red:#e17055;--radius:14px;--shadow:0 8px 32px rgba(0,0,0,.45);--glass-shadow:0 4px 30px rgba(0,0,0,.3)}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI','Hiragino Sans','Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 20% 20%,rgba(0,184,148,.06) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(0,206,201,.04) 0%,transparent 50%),radial-gradient(ellipse at 50% 50%,rgba(253,203,110,.02) 0%,transparent 60%);pointer-events:none;z-index:0}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:rgba(18,18,42,.3)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* GLASS MIXIN */
+.glass{background:var(--bg2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,8,26,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);padding:0 16px;display:flex;align-items:center;height:56px;gap:8px}
+.nav-title{font-size:18px;font-weight:700;color:var(--accent);white-space:nowrap;margin-right:8px;text-shadow:0 0 20px var(--accent-glow)}
+.nav-tabs{display:flex;gap:4px;overflow-x:auto;flex:1;-ms-overflow-style:none;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{padding:8px 14px;border-radius:8px;font-size:13px;white-space:nowrap;cursor:pointer;transition:all .25s ease;background:transparent;border:none;color:var(--text2)}
+.nav-tab:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.nav-tab.active{background:var(--accent);color:#000;font-weight:600;box-shadow:0 0 16px var(--accent-glow)}
+.bookmark-btn{background:none;border:none;color:var(--gold);font-size:20px;cursor:pointer;padding:4px 8px;flex-shrink:0}
+
+/* STATS BAR */
+.stats-bar{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 16px}
+.stat-chip{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:12px;color:var(--text2);background:var(--bg2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border)}
+.stat-chip strong{color:var(--accent);font-size:14px}
+
+/* MAIN */
+main{position:relative;z-index:1;padding-top:64px;padding-bottom:80px;max-width:1200px;margin:0 auto;padding-left:12px;padding-right:12px}
+h2.section-title{font-size:22px;font-weight:700;color:var(--text);margin:24px 0 16px;display:flex;align-items:center;gap:10px}
+h2.section-title::before{content:'';width:4px;height:24px;background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:2px}
+h2.section-title .title-accent{color:var(--accent);font-size:14px;font-weight:400;margin-left:4px}
+
+/* TIMELINE */
+.timeline-wrap{overflow-x:auto;padding:8px 0 16px;-ms-overflow-style:none;scrollbar-width:thin}
+.timeline{display:flex;gap:16px;min-width:max-content;position:relative;padding:20px 8px 8px}
+.timeline::before{content:'';position:absolute;top:12px;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold),var(--red),var(--accent));border-radius:2px;opacity:.7}
+.era-card{width:260px;flex-shrink:0;background:var(--bg2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:16px;cursor:pointer;transition:all .3s ease;position:relative}
+.era-card::before{content:'';position:absolute;top:-14px;left:24px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);z-index:1;box-shadow:0 0 10px var(--accent-glow)}
+.era-card:hover{transform:translateY(-4px);border-color:rgba(0,184,148,.3);box-shadow:0 8px 32px rgba(0,184,148,.12)}
+.era-card.active{border-color:var(--accent);box-shadow:0 0 24px rgba(0,184,148,.2)}
+.era-period{font-size:11px;color:var(--accent);font-weight:600;letter-spacing:1px}
+.era-name{font-size:17px;font-weight:700;margin:4px 0}
+.era-sub{font-size:12px;color:var(--text2);line-height:1.5}
+.era-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.era-tag{font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(0,184,148,.08);color:var(--accent);border:1px solid rgba(0,184,148,.15)}
+
+/* STYLE DETAIL */
+.style-detail{background:var(--bg2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:var(--radius);border:1px solid var(--glass-border);padding:20px;margin:16px 0;display:none}
+.style-detail.show{display:block;animation:fadeIn .3s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.detail-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.detail-title{font-size:24px;font-weight:700}
+.detail-period{color:var(--accent);font-size:14px}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.detail-section{background:var(--bg3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:10px;padding:14px}
+.detail-section h4{font-size:13px;color:var(--accent);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.detail-section p,.detail-section li{font-size:13px;line-height:1.7;color:var(--text)}
+.detail-section ul{list-style:none;padding:0}
+.detail-section li{padding:2px 0}
+.detail-section li::before{content:'>';color:var(--accent);margin-right:6px;font-weight:700}
+.context-arrow{display:flex;align-items:center;gap:8px;padding:12px;background:rgba(0,184,148,.04);border:1px solid rgba(0,184,148,.08);border-radius:10px;margin-top:12px;font-size:13px}
+.context-arrow .arrow{color:var(--accent);font-size:18px}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--bg2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:16px;cursor:pointer;transition:all .3s ease}
+.card:hover{border-color:rgba(0,184,148,.3);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,184,148,.1)}
+.card:active{transform:translateY(0);transition:transform .1s}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.card-name{font-size:16px;font-weight:700}
+.card-era{font-size:11px;color:var(--accent);padding:2px 8px;border-radius:10px;background:rgba(0,184,148,.08);border:1px solid rgba(0,184,148,.12)}
+.card-info{font-size:12px;color:var(--text2);line-height:1.6}
+.card-works{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
+.card-work{font-size:10px;padding:2px 8px;border-radius:8px;background:var(--bg3);color:var(--text2);border:1px solid var(--glass-border)}
+.card-bookmark{background:none;border:none;color:var(--text2);cursor:pointer;font-size:16px;transition:all .2s}
+.card-bookmark:hover{transform:scale(1.2)}
+.card-bookmark.bookmarked{color:var(--gold);text-shadow:0 0 8px rgba(253,203,110,.4)}
+
+/* BUILDING CARD */
+.building-card{background:var(--bg2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:14px;transition:all .3s ease;cursor:pointer}
+.building-card:hover{border-color:rgba(0,184,148,.3);box-shadow:0 8px 32px rgba(0,184,148,.1);transform:translateY(-2px)}
+.building-card:active{transform:translateY(0);transition:transform .1s}
+.building-icon{font-size:28px;margin-bottom:6px}
+.building-name{font-size:15px;font-weight:700}
+.building-meta{font-size:11px;color:var(--text2);margin:4px 0}
+.building-loc{font-size:11px;color:var(--accent)}
+.building-desc{font-size:12px;color:var(--text2);margin-top:6px;line-height:1.6}
+
+/* CONNECTIONS */
+.connections-view{position:relative}
+.conn-flow{display:flex;flex-direction:column;gap:0}
+.conn-node{display:flex;align-items:stretch;gap:0}
+.conn-era{flex:0 0 180px;background:var(--bg2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:12px;position:relative;z-index:1;transition:all .2s ease;cursor:pointer}
+.conn-era:hover{border-color:rgba(0,184,148,.3);box-shadow:0 4px 16px rgba(0,184,148,.1)}
+.conn-era-name{font-size:14px;font-weight:700}
+.conn-era-period{font-size:11px;color:var(--accent)}
+.conn-link{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:8px 16px;position:relative}
+.conn-link::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent)}
+.conn-arrow{display:flex;align-items:center;justify-content:center;width:100%;padding:8px 0}
+.conn-arrow-line{width:2px;height:40px;background:linear-gradient(var(--accent),var(--accent2));position:relative;margin:0 auto}
+.conn-arrow-line::after{content:'';position:absolute;bottom:-4px;left:-4px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid var(--accent2)}
+.conn-influence{font-size:11px;color:var(--text2);background:var(--bg3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border);padding:6px 12px;border-radius:8px;margin:4px 0;max-width:100%}
+
+/* MAP */
+.map-view{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.region-card{background:var(--bg2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:16px}
+.region-title{font-size:18px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.region-icon{font-size:24px}
+.region-buildings{display:flex;flex-direction:column;gap:8px}
+.region-item{background:var(--bg3);border:1px solid var(--glass-border);border-radius:8px;padding:10px;font-size:12px;transition:all .2s;cursor:pointer}
+.region-item:hover{border-color:rgba(0,184,148,.3);background:rgba(0,184,148,.04)}
+.region-item-name{font-weight:600;font-size:13px}
+.region-item-info{color:var(--text2);margin-top:2px}
+
+/* QUIZ */
+.quiz-area{background:var(--bg2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:var(--radius);padding:20px;border:1px solid var(--glass-border)}
+.quiz-q{font-size:18px;font-weight:600;margin-bottom:16px;line-height:1.5}
+.quiz-type-label{font-size:12px;color:var(--accent);margin-bottom:8px}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz-opt{padding:14px;border-radius:10px;border:1px solid var(--glass-border);background:var(--bg3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;font-size:14px;transition:all .2s;text-align:center}
+.quiz-opt:hover{border-color:rgba(0,184,148,.3);background:rgba(0,184,148,.06)}
+.quiz-opt.correct{background:rgba(0,184,148,.2);border-color:var(--accent);color:#fff;box-shadow:0 0 16px rgba(0,184,148,.15)}
+.quiz-opt.wrong{background:rgba(225,112,85,.15);border-color:var(--red);color:var(--red)}
+.quiz-score{text-align:center;margin:16px 0;font-size:14px;color:var(--text2)}
+.quiz-score strong{color:var(--accent)}
+.quiz-controls{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:16px;flex-wrap:wrap}
+.quiz-next{padding:10px 32px;border-radius:10px;background:var(--accent);color:#000;font-weight:600;border:none;cursor:pointer;font-size:14px;transition:all .2s;box-shadow:0 0 16px var(--accent-glow)}
+.quiz-next:hover{background:var(--accent2);transform:translateY(-1px)}
+.quiz-reset{padding:8px 20px;border-radius:10px;background:transparent;color:var(--text2);font-size:13px;border:1px solid var(--glass-border);cursor:pointer;transition:all .2s}
+.quiz-reset:hover{border-color:var(--red);color:var(--red)}
+.quiz-mode-btns{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.quiz-mode-btn{padding:8px 16px;border-radius:10px;border:1px solid var(--glass-border);background:var(--bg3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--text);cursor:pointer;font-size:13px;transition:all .2s}
+.quiz-mode-btn:hover{border-color:rgba(0,184,148,.3)}
+.quiz-mode-btn.active{background:var(--accent);color:#000;font-weight:600;border-color:var(--accent);box-shadow:0 0 12px var(--accent-glow)}
+
+/* GLOSSARY */
+.glossary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.glossary-item{background:var(--bg2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:var(--radius);padding:14px;border:1px solid var(--glass-border);transition:all .2s}
+.glossary-item:hover{border-color:rgba(0,184,148,.2)}
+.glossary-term{font-size:15px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.glossary-en{font-size:11px;color:var(--text2);margin-bottom:6px}
+.glossary-def{font-size:12px;line-height:1.7;color:var(--text)}
+
+/* BOOKMARKS */
+.bookmark-empty{text-align:center;padding:60px 20px;color:var(--text2);font-size:14px;line-height:2}
+.bookmark-empty .empty-icon{font-size:48px;margin-bottom:12px;opacity:.4}
+
+/* SEARCH/FILTER */
+.filter-bar{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.filter-input{flex:1;min-width:200px;padding:10px 14px;border-radius:10px;border:1px solid var(--glass-border);background:var(--bg2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--text);font-size:14px;outline:none;transition:border-color .2s}
+.filter-input:focus{border-color:var(--accent);box-shadow:0 0 12px var(--accent-glow)}
+.filter-input::placeholder{color:var(--text2)}
+.filter-select{padding:10px;border-radius:10px;border:1px solid var(--glass-border);background:rgba(18,18,42,.8);color:var(--text);font-size:13px;outline:none;transition:border-color .2s;cursor:pointer}
+.filter-select:focus{border-color:var(--accent)}
+
+/* TABS/VIEWS */
+.view{display:none}
+.view.active{display:block;animation:fadeIn .25s ease-out}
+
+/* BACK TO TOP */
+.back-to-top{position:fixed;bottom:24px;right:24px;z-index:99;width:44px;height:44px;border-radius:50%;background:var(--bg2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);color:var(--accent);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;transition:all .3s;box-shadow:var(--glass-shadow)}
+.back-to-top.show{display:flex}
+.back-to-top:hover{border-color:var(--accent);box-shadow:0 0 16px var(--accent-glow);transform:translateY(-2px)}
+
+/* MOBILE */
+@media(max-width:600px){
+  .nav-title{font-size:15px}
+  .nav-tab{padding:6px 10px;font-size:12px}
+  .cards-grid{grid-template-columns:1fr}
+  .quiz-opts{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:1fr}
+  .era-card{width:220px}
+  .conn-era{flex:0 0 120px}
+  .map-view{grid-template-columns:1fr}
+  .stats-bar{gap:6px}
+  .stat-chip{padding:4px 10px;font-size:11px}
+  .stat-chip strong{font-size:12px}
+  .back-to-top{bottom:16px;right:16px;width:40px;height:40px;font-size:18px}
+  .filter-bar{flex-direction:column}
+  .filter-input{min-width:100%}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-title">建築史</div>
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-view="timeline">年表</button>
+    <button class="nav-tab" data-view="architects">建築家</button>
+    <button class="nav-tab" data-view="buildings">建造物</button>
+    <button class="nav-tab" data-view="connections">系譜</button>
+    <button class="nav-tab" data-view="map">地図</button>
+    <button class="nav-tab" data-view="quiz">クイズ</button>
+    <button class="nav-tab" data-view="glossary">用語</button>
+    <button class="nav-tab" data-view="bookmarks">保存</button>
+  </div>
+</nav>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<main>
+  <!-- TIMELINE VIEW -->
+  <div class="view active" id="view-timeline">
+    <h2 class="section-title">建築様式の年表 <span class="title-accent" id="timelineCount"></span></h2>
+    <div class="stats-bar" id="statsBar"></div>
+    <div class="timeline-wrap">
+      <div class="timeline" id="timelineRow"></div>
+    </div>
+    <div class="style-detail" id="styleDetail"></div>
+  </div>
+
+  <!-- ARCHITECTS VIEW -->
+  <div class="view" id="view-architects">
+    <h2 class="section-title">建築家プロフィール <span class="title-accent" id="archCount"></span></h2>
+    <div class="filter-bar">
+      <input class="filter-input" id="archSearch" placeholder="建築家を検索...">
+      <select class="filter-select" id="archEraFilter"><option value="">全時代</option></select>
+    </div>
+    <div class="cards-grid" id="architectsGrid"></div>
+  </div>
+
+  <!-- BUILDINGS VIEW -->
+  <div class="view" id="view-buildings">
+    <h2 class="section-title">建造物ギャラリー <span class="title-accent" id="buildCount"></span></h2>
+    <div class="filter-bar">
+      <input class="filter-input" id="buildSearch" placeholder="建造物を検索...">
+      <select class="filter-select" id="buildRegionFilter"><option value="">全地域</option></select>
+      <select class="filter-select" id="buildEraFilter"><option value="">全時代</option></select>
+    </div>
+    <div class="cards-grid" id="buildingsGrid"></div>
+  </div>
+
+  <!-- CONNECTIONS VIEW -->
+  <div class="view" id="view-connections">
+    <h2 class="section-title">様式の系譜と影響</h2>
+    <div id="connectionsFlow"></div>
+  </div>
+
+  <!-- MAP VIEW -->
+  <div class="view" id="view-map">
+    <h2 class="section-title">地域別建造物マップ</h2>
+    <div class="map-view" id="mapView"></div>
+  </div>
+
+  <!-- QUIZ VIEW -->
+  <div class="view" id="view-quiz">
+    <h2 class="section-title">建築クイズ</h2>
+    <div class="quiz-mode-btns" id="quizModes"></div>
+    <div class="quiz-score" id="quizScore"></div>
+    <div class="quiz-area" id="quizArea"></div>
+  </div>
+
+  <!-- GLOSSARY VIEW -->
+  <div class="view" id="view-glossary">
+    <h2 class="section-title">建築用語集 <span class="title-accent" id="glossCount"></span></h2>
+    <div class="filter-bar">
+      <input class="filter-input" id="glossSearch" placeholder="用語を検索...">
+    </div>
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </div>
+
+  <!-- BOOKMARKS VIEW -->
+  <div class="view" id="view-bookmarks">
+    <h2 class="section-title">保存済み</h2>
+    <div id="bookmarksContent"></div>
+  </div>
+</main>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const STYLES = [
+  {
+    id:'ancient',name:'古代建築',period:'3000BC - 500AD',
+    icon:'🏛',
+    context:'農耕文明の発展により大規模建造物が可能に。王権・宗教の権威を建築で表現。エジプトでは来世信仰がピラミッド建設を促し、ギリシャでは民主制と哲学が比例美を追求。ローマ帝国の工学力がアーチ・ドーム・コンクリートを発明し、巨大公共建築を実現した。',
+    features:['石造柱梁構造','アーチとドームの発明','オーダー体系（ドリス式・イオニア式・コリント式）','ローマン・コンクリート','軸線対称の都市計画'],
+    buildings:['ギザのピラミッド','パルテノン神殿','コロッセオ','パンテオン','カルナック神殿'],
+    architects:['イムホテプ','イクティノス','アポロドロス'],
+    fromPrev:'先史の巨石文化（ストーンヘンジ等）から発展。石の加工技術と数学的知識の蓄積が基盤。',
+    toNext:'ローマの建築技術（特にアーチとドーム）がビザンティン建築に直接継承された。',
+    tags:['ピラミッド','オーダー','アーチ','ドーム','コンクリート']
+  },
+  {
+    id:'byzantine',name:'ビザンティン / ロマネスク',period:'500 - 1200',
+    icon:'⛪',
+    context:'ローマ帝国の東西分裂後、東方ではキリスト教が建築を支配。ペンデンティブ技術でドームを四角形平面に載せることに成功。西欧では修道院が文化の中心となり、厚壁・半円アーチのロマネスク様式が発展した。',
+    features:['ペンデンティブ・ドーム','モザイク装飾','厚い石壁と小さな窓','半円アーチ','集中式平面（ギリシャ十字）'],
+    buildings:['ハギア・ソフィア','サン・マルコ大聖堂','ピサ大聖堂','クリュニー修道院','ダラム大聖堂'],
+    architects:['アンテミオス','イシドロス'],
+    fromPrev:'ローマのドーム技術を継承し、ペンデンティブで進化。バシリカ形式をキリスト教会に転用。',
+    toNext:'構造技術の蓄積がゴシックの尖頭アーチとリブ・ヴォールトを可能にした。',
+    tags:['ペンデンティブ','モザイク','半円アーチ','修道院','バシリカ']
+  },
+  {
+    id:'gothic',name:'ゴシック建築',period:'1100 - 1500',
+    icon:'🏰',
+    context:'十字軍遠征と都市経済の発展。市民の信仰心と都市間競争が大聖堂建設ラッシュを生んだ。尖頭アーチとリブ・ヴォールトにより壁を薄くし、巨大なステンドグラスで「光の建築」を実現。フライングバットレスが構造革命をもたらした。',
+    features:['尖頭アーチ','リブ・ヴォールト','フライングバットレス','巨大ステンドグラス','高い尖塔','垂直性の強調'],
+    buildings:['ノートルダム大聖堂','シャルトル大聖堂','ケルン大聖堂','ミラノ大聖堂','ウェストミンスター寺院'],
+    architects:['シュジェール','ピエール・ド・モントルイユ','ヘンリー・イェヴェリー'],
+    fromPrev:'ロマネスクの半円アーチから尖頭アーチへ進化。重厚な壁から骨格構造への転換。',
+    toNext:'ゴシックへの反動として、古典回帰のルネサンスが生まれた。ゴシックの装飾技術は後のアール・ヌーヴォーにも影響。',
+    tags:['尖頭アーチ','フライングバットレス','ステンドグラス','大聖堂','リブヴォールト']
+  },
+  {
+    id:'renaissance',name:'ルネサンス建築',period:'1400 - 1600',
+    icon:'🎨',
+    context:'古代ギリシャ・ローマ文化の再発見。人文主義の台頭、遠近法の発明、活版印刷による知識普及。フィレンツェのメディチ家をはじめとするパトロンが芸術・建築を支援。数学的比例と古典オーダーの復活。',
+    features:['古典オーダーの復活','数学的比例と対称性','ドームの再発明','遠近法による空間設計','人体比例の建築への応用'],
+    buildings:['サンタ・マリア・デル・フィオーレ大聖堂','サン・ピエトロ大聖堂','テンピエット','ヴィラ・ロトンダ','ロンドン旧王立取引所'],
+    architects:['ブルネレスキ','アルベルティ','ミケランジェロ','パラーディオ','ブラマンテ'],
+    fromPrev:'ゴシックの「非合理的」装飾を否定し、古代ローマの理性的秩序に回帰。',
+    toNext:'ルネサンスの調和的秩序がバロックで劇的に拡張される。パラーディオの様式は新古典主義に直結。',
+    tags:['古典主義','対称','比例','ドーム','オーダー']
+  },
+  {
+    id:'baroque',name:'バロック / ロココ',period:'1600 - 1750',
+    icon:'👑',
+    context:'対抗宗教改革でカトリック教会が壮麗な建築で信者を獲得。絶対王政が宮殿建築を推進。科学革命と啓蒙主義の始まり。空間の動的構成、光と影の劇的効果、楕円形平面の多用。ロココは貴族的な軽やかさと精緻な装飾へ展開。',
+    features:['楕円形平面','光と影の劇的効果','曲面壁体','豪華な装飾とフレスコ画','巨大スケール','庭園との一体設計'],
+    buildings:['ベルサイユ宮殿','サンタンドレア・アル・クイリナーレ','カールス教会','ヴュルツブルク宮殿','ツヴィンガー宮殿'],
+    architects:['ベルニーニ','ボッロミーニ','クリストファー・レン','フィッシャー・フォン・エルラッハ','バルタザール・ノイマン'],
+    fromPrev:'ルネサンスの静的調和を動的・劇的に拡張。古典的秩序を維持しつつ感情に訴える。',
+    toNext:'バロックの過剰装飾への反動として、簡素な新古典主義が台頭。',
+    tags:['楕円','装飾','劇的空間','宮殿','フレスコ']
+  },
+  {
+    id:'neoclassical',name:'新古典主義',period:'1750 - 1850',
+    icon:'🏫',
+    context:'啓蒙思想の理性重視、ポンペイ発掘による考古学的古代理解。市民革命（フランス革命・アメリカ独立）が民主主義の象徴として古代ギリシャ・ローマ建築を採用。国家的建築（議事堂・裁判所・博物館）の標準様式に。',
+    features:['ギリシャ/ローマ神殿形式の復活','巨大な列柱廊','ペディメント','ドーム','白色の石材','厳格な対称性'],
+    buildings:['アメリカ合衆国議事堂','大英博物館','パリ・パンテオン','ブランデンブルク門','エルミタージュ美術館'],
+    architects:['ジャック=アンジュ・ガブリエル','カール・フリードリヒ・シンケル','ジョン・ソーン','ベンジャミン・ラトローブ','レオ・フォン・クレンツェ'],
+    fromPrev:'バロックの装飾過多を否定し、古代の純粋な形態に回帰。考古学的正確さを重視。',
+    toNext:'様式の固定化への反発と産業革命の新素材が、アール・ヌーヴォーやモダニズムを準備。',
+    tags:['列柱','ペディメント','古典復興','議事堂','対称']
+  },
+  {
+    id:'artnouveau',name:'アール・ヌーヴォー',period:'1890 - 1910',
+    icon:'🌿',
+    context:'産業革命への反動として手工芸運動から発展。自然の有機的形態を模倣。鉄とガラスの新素材を装飾的に活用。過去の様式の模倣を拒否し、完全に新しい芸術を志向。万博での国際的展開。',
+    features:['有機的曲線（ウィップラッシュ・カーブ）','植物モチーフ','鉄とガラスの装飾的使用','総合芸術（建築+家具+工芸）','非対称構成'],
+    buildings:['サグラダ・ファミリア','カサ・ミラ','カサ・バトリョ','タッセル邸','セセッション館'],
+    architects:['アントニ・ガウディ','ヴィクトール・オルタ','エクトール・ギマール','オットー・ワーグナー','チャールズ・レニー・マッキントッシュ'],
+    fromPrev:'新古典主義の画一的な様式復興を拒否。中世ゴシックの有機的装飾を再解釈。',
+    toNext:'装飾否定のモダニズムへの橋渡し。ガウディの構造実験は現代建築に影響。',
+    tags:['有機的曲線','ガウディ','鉄とガラス','総合芸術','装飾']
+  },
+  {
+    id:'modernism',name:'モダニズム',period:'1920 - 1970',
+    icon:'🏢',
+    context:'二つの世界大戦、大量生産時代、社会住宅の需要。「装飾は犯罪」（ロース）、「住宅は住むための機械」（コルビュジエ）。バウハウスが芸術と技術を統合。鉄骨造・RC造・カーテンウォールの普及。国際様式の確立。',
+    features:['機能主義「形態は機能に従う」','ガラス・鉄・コンクリート','フリープラン','ピロティ','フラットルーフ','装飾の排除','"Less is More"'],
+    buildings:['サヴォア邸','ファンズワース邸','落水荘','ユニテ・ダビタシオン','シーグラムビル','国立西洋美術館'],
+    architects:['ル・コルビュジエ','ミース・ファン・デル・ローエ','フランク・ロイド・ライト','ヴァルター・グロピウス','アルヴァ・アールト','丹下健三'],
+    fromPrev:'アール・ヌーヴォーの装飾を完全否定。産業技術を美学に昇華。',
+    toNext:'モダニズムの画一性への反発がブルータリズムとポストモダンを生む。',
+    tags:['機能主義','バウハウス','ガラス','コンクリート','国際様式']
+  },
+  {
+    id:'brutalism',name:'ブルータリズム',period:'1950 - 1980',
+    icon:'🧱',
+    context:'戦後復興期の社会住宅需要。コンクリートの素材美を追求。「ベトン・ブリュット（打ちっぱなしコンクリート）」に由来。力強い造形と誠実な素材表現。公共建築・大学建築で多用。日本ではメタボリズムと並行して展開。',
+    features:['打ちっぱなしコンクリート','モジュール繰り返し','力強い幾何学的造形','素材の誠実な表現','大規模公共建築','ブリーズ・ソレイユ'],
+    buildings:['バービカン・センター','ハビタット67','国立劇場（ロンドン）','光の教会','国立代々木競技場'],
+    architects:['安藤忠雄','丹下健三','ポール・リュドルフ','エルノ・ゴールドフィンガー','モシェ・サフディ'],
+    fromPrev:'モダニズムのコンクリート使用を徹底化。コルビュジエのユニテが直接的起源。',
+    toNext:'コンクリートの冷たさへの批判がポストモダンの多様性回帰を促した。',
+    tags:['打ちっぱなし','コンクリート','メタボリズム','公共建築','素材美']
+  },
+  {
+    id:'postmodern',name:'ポストモダン',period:'1970 - 2000',
+    icon:'🎭',
+    context:'モダニズムの「つまらなさ」への反発。ヴェンチューリ「Less is Bore（退屈）」。歴史的装飾の引用、遊び心、記号性。大衆文化との接続。建築の「意味」を重視。多元的価値観を反映した多様な表現。',
+    features:['歴史的様式の引用・パロディ','色彩の復活','装飾の肯定','記号としての建築','文脈主義','二重コード化'],
+    buildings:['AT&Tビル（550マディソン）','ピアッツァ・ディタリア','シュトゥットガルト州立美術館新館','ビルバオ・グッゲンハイム美術館','東京都庁'],
+    architects:['ロバート・ヴェンチューリ','マイケル・グレイヴス','フィリップ・ジョンソン','フランク・ゲーリー','磯崎新'],
+    fromPrev:'モダニズムの画一性・無装飾を否定。「Less is More」から「Less is Bore」へ。',
+    toNext:'ゲーリーの自由造形がデコンストラクティビズムへ。文脈主義は現代建築に継承。',
+    tags:['引用','遊び心','記号','色彩','文脈主義']
+  },
+  {
+    id:'decon',name:'デコンストラクティビズム',period:'1980 -',
+    icon:'💎',
+    context:'デリダの脱構築思想を建築に応用。安定した形態の解体、予測不可能な空間。コンピュータ設計の導入により複雑な曲面・傾斜を実現。1988年MoMA展で公式に命名。建築の常識（直角・水平・対称）への挑戦。',
+    features:['非線形・断片化された形態','傾斜・歪み','予測不可能な空間体験','コンピュータ支援設計','既成概念の解体','鋭角と複雑な幾何学'],
+    buildings:['ユダヤ博物館（ベルリン）','CCTV本社ビル','ヴィトラ消防署','シアトル中央図書館','ロイヤル・オンタリオ博物館'],
+    architects:['ザハ・ハディド','レム・コールハース','ダニエル・リベスキンド','ピーター・アイゼンマン','コープ・ヒンメルブラウ'],
+    fromPrev:'ポストモダンの歴史引用を超え、形態そのものを解体。モダニズムのロシア構成主義も参照。',
+    toNext:'パラメトリック・デザインとデジタル建築の基盤を形成。',
+    tags:['脱構築','非線形','デジタル設計','傾斜','断片化']
+  },
+  {
+    id:'contemporary',name:'現代建築',period:'2000 -',
+    icon:'🌏',
+    context:'気候変動と持続可能性、デジタル・ファブリケーション、グローバル化と地域性の両立。パラメトリック・デザイン、BIM、3Dプリンティング。木造建築の復権、既存建築のリノベーション重視。社会課題への建築的回答。',
+    features:['パラメトリック・デザイン','サステナブル建築（ZEB/ZEH）','木造建築の復権','BIM/デジタルファブリケーション','地域素材の活用','既存建築の再生'],
+    buildings:['国立競技場（東京）','北京国家体育場（鳥の巣）','ブルジュ・ハリファ','ボスコ・ヴェルティカーレ','8ハウス（コペンハーゲン）','V&Aダンディー'],
+    architects:['隈研吾','ビャルケ・インゲルス（BIG）','藤本壮介','坂茂','トーマス・ヘザウィック','重松象平（OMA）'],
+    fromPrev:'デコンの自由造形をデジタル技術で民主化。モダニズムの社会性を環境問題で再解釈。',
+    toNext:'AI設計、バイオ素材、宇宙建築など新たなフロンティアへ。',
+    tags:['サステナブル','パラメトリック','木造','BIM','地域性']
+  }
+];
+
+const ARCHITECTS = [
+  {name:'イムホテプ',en:'Imhotep',era:'ancient',life:'c.2650-2600 BC',nation:'エジプト',
+   bio:'史上最初の建築家として記録される人物。ジョセル王の階段ピラミッドを設計し、石造建築の時代を開いた。',
+   philosophy:'石による永遠の記念碑',works:['ジョセルの階段ピラミッド','サッカラ複合施設']},
+  {name:'イクティノス',en:'Ictinus',era:'ancient',life:'5世紀 BC',nation:'ギリシャ',
+   bio:'パルテノン神殿の主任建築家。黄金比を駆使した完璧な比例の追求で知られる。',
+   philosophy:'数学的比例による調和の美',works:['パルテノン神殿','バッサイのアポロ神殿']},
+  {name:'アポロドロス',en:'Apollodorus of Damascus',era:'ancient',life:'c.60-130',nation:'ローマ',
+   bio:'トラヤヌス帝の建築家。ローマ工学の頂点を示すトラヤヌスのフォルムを設計。',
+   philosophy:'工学と美の融合',works:['トラヤヌスのフォルム','トラヤヌスの橋']},
+  {name:'アンテミオス',en:'Anthemius of Tralles',era:'byzantine',life:'c.474-534',nation:'ビザンティン',
+   bio:'ハギア・ソフィアの設計者の一人。数学者・物理学者でもあり、ペンデンティブ技術を完成させた。',
+   philosophy:'幾何学による神聖空間の創造',works:['ハギア・ソフィア']},
+  {name:'イシドロス',en:'Isidore of Miletus',era:'byzantine',life:'6世紀',nation:'ビザンティン',
+   bio:'ハギア・ソフィアの共同設計者。地震後のドーム再建も指揮した幾何学の大家。',
+   philosophy:'構造力学と美学の統合',works:['ハギア・ソフィア']},
+  {name:'シュジェール',en:'Abbot Suger',era:'gothic',life:'1081-1151',nation:'フランス',
+   bio:'サン＝ドニ大聖堂の改修でゴシック建築の誕生に貢献。光を神の顕現と捉えた神学的建築論を展開。',
+   philosophy:'「光は神の表現」- ルクス・ノヴァ',works:['サン＝ドニ大聖堂']},
+  {name:'ピエール・ド・モントルイユ',en:'Pierre de Montreuil',era:'gothic',life:'c.1200-1266',nation:'フランス',
+   bio:'レヨナン様式（盛期ゴシック）の代表的建築家。サント・シャペルの繊細な構造を実現。',
+   philosophy:'石の骨格とガラスの光',works:['サント・シャペル','ノートルダム南翼廊']},
+  {name:'フィリッポ・ブルネレスキ',en:'Filippo Brunelleschi',era:'renaissance',life:'1377-1446',nation:'イタリア',
+   bio:'ルネサンス建築の祖。フィレンツェ大聖堂のドームを二重殻構造で完成させた天才。遠近法も発明。',
+   philosophy:'古代の知恵と革新的工学の融合',works:['サンタ・マリア・デル・フィオーレ大聖堂','オスペダーレ・デリ・インノチェンティ','サント・スピリト教会']},
+  {name:'レオン・バッティスタ・アルベルティ',en:'Leon Battista Alberti',era:'renaissance',life:'1404-1472',nation:'イタリア',
+   bio:'「建築論」を著し、ウィトルウィウスの理論を復興。万能人として知られるルネサンスの理論家。',
+   philosophy:'firmitas, utilitas, venustas（強・用・美）',works:['サンタ・マリア・ノヴェッラ','サンタンドレア教会']},
+  {name:'ドナト・ブラマンテ',en:'Donato Bramante',era:'renaissance',life:'1444-1514',nation:'イタリア',
+   bio:'盛期ルネサンスの建築家。テンピエットで古代ローマの円形神殿を完璧に再現。サン・ピエトロの最初の設計者。',
+   philosophy:'古代ローマの壮大さの復活',works:['テンピエット','サン・ピエトロ大聖堂（初期設計）']},
+  {name:'ミケランジェロ・ブオナローティ',en:'Michelangelo',era:'renaissance',life:'1475-1564',nation:'イタリア',
+   bio:'彫刻家・画家としても名高い万能の天才。サン・ピエトロ大聖堂のドームを設計し、マニエリスムの先駆者に。',
+   philosophy:'建築は凍った音楽',works:['サン・ピエトロ大聖堂ドーム','ラウレンツィアーナ図書館','カンピドーリオ広場']},
+  {name:'アンドレーア・パラーディオ',en:'Andrea Palladio',era:'renaissance',life:'1508-1580',nation:'イタリア',
+   bio:'「建築四書」の著者。ヴィラ建築で古典的比例を完成。その影響はパラディアニズムとして世界に拡散した。',
+   philosophy:'理想的比例による普遍的美',works:['ヴィラ・ロトンダ','サン・ジョルジョ・マッジョーレ','テアトロ・オリンピコ']},
+  {name:'ジャン・ロレンツォ・ベルニーニ',en:'Gian Lorenzo Bernini',era:'baroque',life:'1598-1680',nation:'イタリア',
+   bio:'バロックの巨匠。彫刻・建築・都市計画を統合した劇的空間を創造。サン・ピエトロ広場の列柱廊は傑作。',
+   philosophy:'芸術は人を圧倒し感動させるべき',works:['サン・ピエトロ広場','サンタンドレア・アル・クイリナーレ','バルダッキーノ']},
+  {name:'フランチェスコ・ボッロミーニ',en:'Francesco Borromini',era:'baroque',life:'1599-1667',nation:'イタリア',
+   bio:'バロックの革命児。曲面壁体と複雑な幾何学で建築の常識を覆した。ベルニーニのライバル。',
+   philosophy:'幾何学的操作による空間の変容',works:['サン・カルロ・アッレ・クアトロ・フォンターネ','サンティーヴォ・アッラ・サピエンツァ']},
+  {name:'クリストファー・レン',en:'Christopher Wren',era:'baroque',life:'1632-1723',nation:'イギリス',
+   bio:'ロンドン大火後の再建を指揮。セント・ポール大聖堂はイギリス・バロックの頂点。天文学者でもあった。',
+   philosophy:'科学と建築の融合',works:['セント・ポール大聖堂','グリニッジ王立海軍大学','ハンプトン・コート宮殿']},
+  {name:'バルタザール・ノイマン',en:'Balthasar Neumann',era:'baroque',life:'1687-1753',nation:'ドイツ',
+   bio:'ドイツ・バロック/ロココの巨匠。ヴュルツブルクの階段室は空間構成の最高傑作。',
+   philosophy:'構造と装飾の有機的統合',works:['ヴュルツブルク司教館','フィアツェーンハイリゲン教会']},
+  {name:'カール・フリードリヒ・シンケル',en:'Karl Friedrich Schinkel',era:'neoclassical',life:'1781-1841',nation:'ドイツ',
+   bio:'プロイセン王国の建築家。厳格な新古典主義にロマン主義を融合。近代建築の先駆的要素も。',
+   philosophy:'古代の理想と近代の機能の統合',works:['アルテス・ムゼウム','シャウシュピールハウス','新衛兵所']},
+  {name:'ジョン・ソーン',en:'John Soane',era:'neoclassical',life:'1753-1837',nation:'イギリス',
+   bio:'独創的な新古典主義建築家。光の操作と空間の入れ子構造で知られる。自邸は現在博物館。',
+   philosophy:'光による空間の詩学',works:['イングランド銀行','ソーンズ・ミュージアム']},
+  {name:'ベンジャミン・ラトローブ',en:'Benjamin Latrobe',era:'neoclassical',life:'1764-1820',nation:'アメリカ',
+   bio:'アメリカ建築の父。合衆国議事堂の設計に参加し、アメリカ新古典主義を確立。',
+   philosophy:'民主主義の建築的表現',works:['合衆国議事堂（一部）','ボルティモア大聖堂']},
+  {name:'アントニ・ガウディ',en:'Antoni Gaudi',era:'artnouveau',life:'1852-1926',nation:'スペイン',
+   bio:'唯一無二の建築家。自然の構造原理を建築に応用し、カテナリーアーチや双曲面を駆使。サグラダ・ファミリアは100年超の建設期間。',
+   philosophy:'自然は最良の教師。直線は人間のもの、曲線は神のもの。',works:['サグラダ・ファミリア','カサ・ミラ','カサ・バトリョ','グエル公園']},
+  {name:'ヴィクトール・オルタ',en:'Victor Horta',era:'artnouveau',life:'1861-1947',nation:'ベルギー',
+   bio:'アール・ヌーヴォー建築の創始者。鉄を装飾的に露出させ、空間全体を有機的にデザインした。',
+   philosophy:'総合芸術としての建築',works:['タッセル邸','ソルヴェー邸','オルタ美術館']},
+  {name:'エクトール・ギマール',en:'Hector Guimard',era:'artnouveau',life:'1867-1942',nation:'フランス',
+   bio:'パリのメトロ入口のデザインで知られる。鋳鉄の有機的造形でアール・ヌーヴォーを都市に展開。',
+   philosophy:'芸術は生活の隅々まで',works:['パリ・メトロ入口','カステル・ベランジェ']},
+  {name:'チャールズ・レニー・マッキントッシュ',en:'Charles Rennie Mackintosh',era:'artnouveau',life:'1868-1928',nation:'イギリス',
+   bio:'グラスゴー派の旗手。アール・ヌーヴォーに直線的幾何学を融合し、モダニズムの先駆となった。',
+   philosophy:'有用性・強度・優美さの統一',works:['グラスゴー美術学校','ヒルハウス','ウィロー・ティールーム']},
+  {name:'ル・コルビュジエ',en:'Le Corbusier',era:'modernism',life:'1887-1965',nation:'スイス/フランス',
+   bio:'モダニズム建築の巨匠。「近代建築の五原則」（ピロティ、屋上庭園、自由な平面、横長窓、自由なファサード）を提唱。「住宅は住むための機械」。世界遺産17作品。',
+   philosophy:'住宅は住むための機械である',works:['サヴォア邸','ユニテ・ダビタシオン','ロンシャンの礼拝堂','チャンディーガル','国立西洋美術館']},
+  {name:'ミース・ファン・デル・ローエ',en:'Mies van der Rohe',era:'modernism',life:'1886-1969',nation:'ドイツ/アメリカ',
+   bio:'「Less is More」の提唱者。ガラスと鉄による極限の純粋空間を追求。バウハウス最後の校長。',
+   philosophy:'Less is More - 神は細部に宿る',works:['ファンズワース邸','シーグラムビル','バルセロナ・パビリオン','新ナショナルギャラリー']},
+  {name:'フランク・ロイド・ライト',en:'Frank Lloyd Wright',era:'modernism',life:'1867-1959',nation:'アメリカ',
+   bio:'有機的建築の提唱者。自然と建築の融合を追求。プレーリースタイルで住宅革命を起こし、落水荘は20世紀建築の最高傑作の一つ。',
+   philosophy:'有機的建築 - 自然と人間の調和',works:['落水荘','グッゲンハイム美術館','ロビー邸','タリアセン','帝国ホテル']},
+  {name:'ヴァルター・グロピウス',en:'Walter Gropius',era:'modernism',life:'1883-1969',nation:'ドイツ',
+   bio:'バウハウスの創設者。芸術と技術の統合を教育理念とし、近代建築教育の基盤を築いた。',
+   philosophy:'芸術と技術 - 新たな統一',works:['バウハウス校舎','ファグス工場','メトロポリタン・ビルディング']},
+  {name:'アルヴァ・アールト',en:'Alvar Aalto',era:'modernism',life:'1898-1976',nation:'フィンランド',
+   bio:'北欧モダニズムの巨匠。木材と有機的曲線を駆使した人間的なモダニズムを展開。',
+   philosophy:'人間のためのモダニズム',works:['パイミオのサナトリウム','マイレア邸','フィンランディア・ホール','アールト自邸']},
+  {name:'丹下健三',en:'Kenzo Tange',era:'modernism',life:'1913-2005',nation:'日本',
+   bio:'日本モダニズムの父。広島平和記念資料館で国際的評価を確立。メタボリズムの指導者。東京オリンピック体育館は構造美の極致。',
+   philosophy:'伝統と近代の弁証法的統合',works:['国立代々木競技場','広島平和記念資料館','東京都庁','フジテレビ本社']},
+  {name:'安藤忠雄',en:'Tadao Ando',era:'brutalism',life:'1941-',nation:'日本',
+   bio:'独学の建築家。打ちっぱなしコンクリートと光・水・風の自然要素を組み合わせた瞑想的空間。プリツカー賞受賞。',
+   philosophy:'自然の光を建築に閉じ込める',works:['光の教会','住吉の長屋','地中美術館','直島の諸施設','表参道ヒルズ']},
+  {name:'ポール・リュドルフ',en:'Paul Rudolph',era:'brutalism',life:'1918-1997',nation:'アメリカ',
+   bio:'ブルータリズムの代表的建築家。イェール大学の芸術建築学部棟は同様式のアイコン。テクスチャーのあるコンクリートを追求。',
+   philosophy:'空間は建築の本質',works:['イェール大学芸術建築学部棟','ボストン政府サービスセンター']},
+  {name:'モシェ・サフディ',en:'Moshe Safdie',era:'brutalism',life:'1938-',nation:'カナダ/イスラエル',
+   bio:'ハビタット67でプレファブ集合住宅の可能性を提示。都市と自然の共生を追求する建築家。',
+   philosophy:'すべての人に庭と空を',works:['ハビタット67','マリーナベイ・サンズ','ジュエル・チャンギ空港']},
+  {name:'ロバート・ヴェンチューリ',en:'Robert Venturi',era:'postmodern',life:'1925-2018',nation:'アメリカ',
+   bio:'ポストモダン建築の理論的父。「建築の多様性と対立性」で「Less is Bore」を宣言し、モダニズムに対抗。',
+   philosophy:'Less is Bore - 複雑さと矛盾の建築',works:['母の家（ヴァンナ・ヴェンチューリ邸）','ギルドハウス','ナショナルギャラリー・セインズベリー棟']},
+  {name:'マイケル・グレイヴス',en:'Michael Graves',era:'postmodern',life:'1934-2015',nation:'アメリカ',
+   bio:'色彩豊かなポストモダン建築の旗手。ポートランド市庁舎で公共建築にポストモダンを導入。後にプロダクトデザインでも成功。',
+   philosophy:'歴史的記憶と大衆的親しみやすさ',works:['ポートランド市庁舎','チームディズニー・ビル','ヒューマナ・ビル']},
+  {name:'フランク・ゲーリー',en:'Frank Gehry',era:'postmodern',life:'1929-',nation:'アメリカ/カナダ',
+   bio:'チタン外装の自由造形でビルバオ・グッゲンハイムを創造し「ビルバオ効果」を起こした。デコンとポストモダンの架け橋。',
+   philosophy:'建築は芸術であるべき',works:['ビルバオ・グッゲンハイム美術館','ウォルト・ディズニー・コンサートホール','ルイ・ヴィトン財団美術館']},
+  {name:'磯崎新',en:'Arata Isozaki',era:'postmodern',life:'1931-2022',nation:'日本',
+   bio:'丹下の弟子から国際的巨匠へ。メタボリズムを経てポストモダン、脱構築へと変遷。2019年プリツカー賞。',
+   philosophy:'建築は常に変化し続ける',works:['つくばセンタービル','ロサンゼルス現代美術館','北九州市立中央図書館']},
+  {name:'ザハ・ハディド',en:'Zaha Hadid',era:'decon',life:'1950-2016',nation:'イラク/イギリス',
+   bio:'「建築界の女王」。流動的な曲線と鋭角的フォルムで空間の概念を革新。女性初のプリツカー賞受賞。',
+   philosophy:'建築に直角は不要',works:['ロンドン水泳センター','広州オペラハウス','新国立競技場（初期案）','ヘイダル・アリエフ・センター']},
+  {name:'レム・コールハース',en:'Rem Koolhaas',era:'decon',life:'1944-',nation:'オランダ',
+   bio:'理論家兼建築家。「錯乱のニューヨーク」で都市理論を革新。OMA主宰。CCTV本社ビルで重力に挑戦。',
+   philosophy:'建築とは不確実性の組織化',works:['CCTV本社ビル','シアトル中央図書館','カサ・ダ・ムジカ','ボルドーの家']},
+  {name:'ダニエル・リベスキンド',en:'Daniel Libeskind',era:'decon',life:'1946-',nation:'ポーランド/アメリカ',
+   bio:'ユダヤ博物館ベルリンで記憶と空間の関係を探求。ワールドトレードセンター跡地のマスタープランも担当。',
+   philosophy:'建築は記憶と希望を形にする',works:['ユダヤ博物館ベルリン','帝国戦争博物館北館','ロイヤル・オンタリオ博物館クリスタル']},
+  {name:'ピーター・アイゼンマン',en:'Peter Eisenman',era:'decon',life:'1932-',nation:'アメリカ',
+   bio:'建築理論の最も急進的な探求者。形態の自律性を追求し、人間中心主義を疑問視。',
+   philosophy:'建築はテキストのように読まれるべき',works:['虐殺されたヨーロッパのユダヤ人のための記念碑','ウェクスナー・センター','シティ・オブ・カルチャー']},
+  {name:'隈研吾',en:'Kengo Kuma',era:'contemporary',life:'1954-',nation:'日本',
+   bio:'「負ける建築」を提唱し、木材・竹・石など自然素材で環境と調和する建築を展開。2020東京五輪国立競技場を設計。',
+   philosophy:'建築を消す - 環境に溶け込む',works:['国立競技場','根津美術館','浅草文化観光センター','V&Aダンディー','スターバックス太宰府']},
+  {name:'ビャルケ・インゲルス',en:'Bjarke Ingels (BIG)',era:'contemporary',life:'1974-',nation:'デンマーク',
+   bio:'「Yes is More」の哲学でプラグマティック・ユートピアを追求。遊び心ある社会的建築で世界的に注目。',
+   philosophy:'Yes is More - 実用的ユートピア',works:['8ハウス','コペンヒル','VIA 57 West','レゴハウス','Google本社']},
+  {name:'藤本壮介',en:'Sou Fujimoto',era:'contemporary',life:'1971-',nation:'日本',
+   bio:'「原始的な未来」を追求。森のような建築、洞窟のような空間など、建築の原型を探る。',
+   philosophy:'建築とは洞窟と巣の間にある',works:['House NA','サーペンタイン・パビリオン2013','白い森','武蔵野美術大学図書館']},
+  {name:'坂茂',en:'Shigeru Ban',era:'contemporary',life:'1957-',nation:'日本',
+   bio:'紙管を構造材に使用するなど、素材の革新と災害支援建築で知られる。2014年プリツカー賞。',
+   philosophy:'建築家は社会に奉仕すべき',works:['紙のカテドラル','ポンピドゥー・センター・メス','富士山世界遺産センター','紙管シェルター']},
+  {name:'トーマス・ヘザウィック',en:'Thomas Heatherwick',era:'contemporary',life:'1970-',nation:'イギリス',
+   bio:'デザイナー兼建築家。彫刻的発想で革新的な建築・プロダクトを創造。',
+   philosophy:'感動を生む物づくり',works:['上海万博英国館','ヴェッセル','コール・ドロップス・ヤード','1000ツリーズ']},
+];
+
+const BUILDINGS = [
+  {name:'ギザのピラミッド',en:'Great Pyramid of Giza',year:'c.2560 BC',loc:'エジプト・ギザ',region:'中東',era:'ancient',architect:'ヘミウヌ（推定）',icon:'🔺',
+   desc:'古代世界の七不思議で唯一現存。約230万個の石灰岩ブロック、高さ146m。4500年の歳月を経ても正確な幾何学形状を保つ。'},
+  {name:'カルナック神殿',en:'Karnak Temple',year:'c.2000 BC-',loc:'エジプト・ルクソール',region:'中東',era:'ancient',architect:'複数の建設者',icon:'🏛',
+   desc:'世界最大の宗教建築群。巨大な列柱室には高さ21mの柱が134本並ぶ。2000年以上にわたり増築された。'},
+  {name:'パルテノン神殿',en:'Parthenon',year:'447-432 BC',loc:'ギリシャ・アテネ',region:'ヨーロッパ',era:'ancient',architect:'イクティノス',icon:'🏛',
+   desc:'ドリス式神殿の完成形。黄金比に基づく比例、視覚補正（エンタシス）など高度な設計技術。西洋建築の原型。'},
+  {name:'コロッセオ',en:'Colosseum',year:'70-80',loc:'イタリア・ローマ',region:'ヨーロッパ',era:'ancient',architect:'複数の建設者',icon:'🏟',
+   desc:'5万人収容の円形闘技場。アーチ構造の反復、ドリス・イオニア・コリント式の三層構成。コンクリートの大量使用。'},
+  {name:'パンテオン',en:'Pantheon',year:'c.125',loc:'イタリア・ローマ',region:'ヨーロッパ',era:'ancient',architect:'アポロドロス（推定）',icon:'🏛',
+   desc:'直径43.3mの無補強コンクリートドーム。頂部のオクルス（直径9m）から差す光。1900年間世界最大のドームだった。'},
+  {name:'ハギア・ソフィア',en:'Hagia Sophia',year:'537',loc:'トルコ・イスタンブール',region:'中東',era:'byzantine',architect:'アンテミオス & イシドロス',icon:'🕌',
+   desc:'ペンデンティブ技術で直径31mのドームを四角形平面に載せた革命的建築。ビザンティン建築の最高傑作。'},
+  {name:'サン・マルコ大聖堂',en:'St. Mark\'s Basilica',year:'1063-1094',loc:'イタリア・ヴェネツィア',region:'ヨーロッパ',era:'byzantine',architect:'複数の建設者',icon:'⛪',
+   desc:'ビザンティンとゴシックの融合。5つのドーム、8000㎡の金色モザイク。東西文明の交差点ヴェネツィアの象徴。'},
+  {name:'ピサ大聖堂',en:'Pisa Cathedral',year:'1063-1092',loc:'イタリア・ピサ',region:'ヨーロッパ',era:'byzantine',architect:'ブスケート',icon:'⛪',
+   desc:'ロマネスク建築の傑作。隣接する斜塔と共に「奇跡の広場」を構成。イスラム建築の影響も受けた装飾。'},
+  {name:'ダラム大聖堂',en:'Durham Cathedral',year:'1093-1133',loc:'イギリス・ダラム',region:'ヨーロッパ',era:'byzantine',architect:'複数の建設者',icon:'⛪',
+   desc:'ヨーロッパ最初のリブ・ヴォールトを持つ大聖堂。ロマネスクからゴシックへの移行を示す重要建築。'},
+  {name:'ノートルダム大聖堂',en:'Notre-Dame de Paris',year:'1163-1345',loc:'フランス・パリ',region:'ヨーロッパ',era:'gothic',architect:'複数の建設者',icon:'⛪',
+   desc:'初期ゴシックの代表作。フライングバットレス、バラ窓、双塔ファサード。2019年火災後、2024年再公開。'},
+  {name:'シャルトル大聖堂',en:'Chartres Cathedral',year:'1194-1220',loc:'フランス・シャルトル',region:'ヨーロッパ',era:'gothic',architect:'不明',icon:'⛪',
+   desc:'盛期ゴシックの完成形。176枚のステンドグラスが「シャルトル・ブルー」の光を生む。'},
+  {name:'ケルン大聖堂',en:'Cologne Cathedral',year:'1248-1880',loc:'ドイツ・ケルン',region:'ヨーロッパ',era:'gothic',architect:'ゲルハルト他',icon:'⛪',
+   desc:'ゴシック建築最大級。高さ157mの双塔。632年の建設期間。中世の設計図に忠実に19世紀に完成。'},
+  {name:'ミラノ大聖堂',en:'Milan Cathedral',year:'1386-1965',loc:'イタリア・ミラノ',region:'ヨーロッパ',era:'gothic',architect:'複数の建設者',icon:'⛪',
+   desc:'世界最大のゴシック大聖堂の一つ。135本の尖塔、3400体の彫像。600年近い建設期間。'},
+  {name:'ウェストミンスター寺院',en:'Westminster Abbey',year:'1245-1517',loc:'イギリス・ロンドン',region:'ヨーロッパ',era:'gothic',architect:'ヘンリー・ド・レインズ他',icon:'⛪',
+   desc:'英国ゴシックの傑作。戴冠式の教会。フランス・ゴシックの影響を受けた垂直的構成。'},
+  {name:'サンタ・マリア・デル・フィオーレ大聖堂',en:'Florence Cathedral',year:'1296-1436',loc:'イタリア・フィレンツェ',region:'ヨーロッパ',era:'renaissance',architect:'ブルネレスキ',icon:'⛪',
+   desc:'ブルネレスキの二重殻ドーム（直径45m）は建築工学の偉業。足場なしで建設された革新的技法。ルネサンスの象徴。'},
+  {name:'サン・ピエトロ大聖堂',en:'St. Peter\'s Basilica',year:'1506-1626',loc:'バチカン',region:'ヨーロッパ',era:'renaissance',architect:'ブラマンテ/ミケランジェロ他',icon:'⛪',
+   desc:'世界最大のキリスト教聖堂。ミケランジェロのドーム（高さ136m）は建築史の頂点。120年の建設期間に多くの巨匠が参加。'},
+  {name:'テンピエット',en:'Tempietto',year:'1502',loc:'イタリア・ローマ',region:'ヨーロッパ',era:'renaissance',architect:'ブラマンテ',icon:'🏛',
+   desc:'盛期ルネサンスの完璧な小建築。古代円形神殿を理想的比例で再現。後世の建築家に絶大な影響。'},
+  {name:'ヴィラ・ロトンダ',en:'Villa Rotonda',year:'1567-1592',loc:'イタリア・ヴィチェンツァ',region:'ヨーロッパ',era:'renaissance',architect:'パラーディオ',icon:'🏛',
+   desc:'パラーディオ建築の頂点。四方に同一のポルティコ。完璧な対称性と数学的比例。世界中のヴィラ建築の模範。'},
+  {name:'ベルサイユ宮殿',en:'Palace of Versailles',year:'1661-1710',loc:'フランス・ベルサイユ',region:'ヨーロッパ',era:'baroque',architect:'ルイ・ル・ヴォー/マンサール',icon:'👑',
+   desc:'絶対王政の象徴。73mの鏡の間、800haの庭園。建築・造園・装飾の総合芸術。欧州中の宮殿建築の模範に。'},
+  {name:'サンタンドレア・アル・クイリナーレ',en:'Sant\'Andrea al Quirinale',year:'1658-1670',loc:'イタリア・ローマ',region:'ヨーロッパ',era:'baroque',architect:'ベルニーニ',icon:'⛪',
+   desc:'ベルニーニが「唯一完璧な作品」と呼んだ楕円形平面の教会。光・彫刻・建築の統合。'},
+  {name:'カールス教会',en:'Karlskirche',year:'1716-1737',loc:'オーストリア・ウィーン',region:'ヨーロッパ',era:'baroque',architect:'フィッシャー・フォン・エルラッハ',icon:'⛪',
+   desc:'ローマのトラヤヌス記念柱を模した2本の円柱が特徴。ウィーン・バロックの最高傑作。'},
+  {name:'ヴュルツブルク司教館',en:'Wurzburg Residence',year:'1720-1744',loc:'ドイツ・ヴュルツブルク',region:'ヨーロッパ',era:'baroque',architect:'バルタザール・ノイマン',icon:'👑',
+   desc:'世界最大の天井フレスコ画（ティエポロ作）を持つ階段室。バロック宮殿建築の頂点。'},
+  {name:'アメリカ合衆国議事堂',en:'United States Capitol',year:'1793-1863',loc:'アメリカ・ワシントンD.C.',region:'アメリカ',era:'neoclassical',architect:'ソーントン/ラトローブ他',icon:'🏛',
+   desc:'民主主義の建築的象徴。パンテオンを模したドーム。新古典主義が国家の理念を体現した代表例。'},
+  {name:'大英博物館',en:'British Museum',year:'1823-1852',loc:'イギリス・ロンドン',region:'ヨーロッパ',era:'neoclassical',architect:'ロバート・スマーク',icon:'🏛',
+   desc:'44本のイオニア式列柱が並ぶギリシャ神殿風ファサード。知の殿堂を古典建築で表現。'},
+  {name:'ブランデンブルク門',en:'Brandenburg Gate',year:'1788-1791',loc:'ドイツ・ベルリン',region:'ヨーロッパ',era:'neoclassical',architect:'カール・ゴットハルト・ラングハンス',icon:'🏛',
+   desc:'アテネのプロピュライアに着想。ドリス式列柱12本。ベルリンの統一の象徴。'},
+  {name:'サグラダ・ファミリア',en:'Sagrada Familia',year:'1882-（建設中）',loc:'スペイン・バルセロナ',region:'ヨーロッパ',era:'artnouveau',architect:'ガウディ',icon:'⛪',
+   desc:'140年以上建設中の贖罪教会。カテナリーアーチ、双曲放物面、自然の構造原理。ガウディの生涯を捧げた傑作。2026年完成予定。'},
+  {name:'カサ・ミラ',en:'Casa Mila',year:'1906-1912',loc:'スペイン・バルセロナ',region:'ヨーロッパ',era:'artnouveau',architect:'ガウディ',icon:'🏠',
+   desc:'「石切場」の異名。直線のない波打つファサード。自立柱構造でフリープランを実現した先駆的集合住宅。'},
+  {name:'カサ・バトリョ',en:'Casa Batllo',year:'1904-1906',loc:'スペイン・バルセロナ',region:'ヨーロッパ',era:'artnouveau',architect:'ガウディ',icon:'🏠',
+   desc:'海をテーマにした改修建築。骨のようなバルコニー、鱗のような屋根タイル。全体が生物のような有機的造形。'},
+  {name:'タッセル邸',en:'Hotel Tassel',year:'1893-1894',loc:'ベルギー・ブリュッセル',region:'ヨーロッパ',era:'artnouveau',architect:'ヴィクトール・オルタ',icon:'🏠',
+   desc:'世界初のアール・ヌーヴォー建築。鉄の露出装飾、有機的曲線の階段。建築・家具・装飾の総合デザイン。'},
+  {name:'セセッション館',en:'Secession Building',year:'1897-1898',loc:'オーストリア・ウィーン',region:'ヨーロッパ',era:'artnouveau',architect:'ヨーゼフ・マリア・オルブリッヒ',icon:'🏛',
+   desc:'「時代にはその芸術を、芸術にはその自由を」。金色の月桂樹のドームが象徴的。ウィーン分離派の拠点。'},
+  {name:'サヴォア邸',en:'Villa Savoye',year:'1928-1931',loc:'フランス・ポワシー',region:'ヨーロッパ',era:'modernism',architect:'ル・コルビュジエ',icon:'🏠',
+   desc:'近代建築の五原則を完全に体現した住宅。ピロティ、屋上庭園、自由な平面、横長窓、自由なファサード。'},
+  {name:'ファンズワース邸',en:'Farnsworth House',year:'1945-1951',loc:'アメリカ・イリノイ',region:'アメリカ',era:'modernism',architect:'ミース',icon:'🏠',
+   desc:'「Less is More」の極致。鉄とガラスだけの透明な住宅。構造の純粋性を追求した20世紀建築の傑作。'},
+  {name:'落水荘',en:'Fallingwater',year:'1935-1939',loc:'アメリカ・ペンシルベニア',region:'アメリカ',era:'modernism',architect:'フランク・ロイド・ライト',icon:'🏠',
+   desc:'滝の上に建つキャンチレバーの住宅。自然と建築の劇的融合。有機的建築の最高傑作。AIA「20世紀最高の建築作品」。'},
+  {name:'ユニテ・ダビタシオン',en:'Unite d\'Habitation',year:'1947-1952',loc:'フランス・マルセイユ',region:'ヨーロッパ',era:'modernism',architect:'ル・コルビュジエ',icon:'🏢',
+   desc:'337戸の「垂直都市」。店舗・学校・運動施設を内包。ブルータリズムの直接的起源。打ちっぱなしコンクリート。'},
+  {name:'シーグラムビル',en:'Seagram Building',year:'1954-1958',loc:'アメリカ・ニューヨーク',region:'アメリカ',era:'modernism',architect:'ミース',icon:'🏢',
+   desc:'国際様式のオフィスビルの頂点。ブロンズとガラスのカーテンウォール。プラザの開放空間。「Less is More」の都市的展開。'},
+  {name:'国立西洋美術館',en:'National Museum of Western Art',year:'1959',loc:'日本・東京',region:'日本',era:'modernism',architect:'ル・コルビュジエ',icon:'🏛',
+   desc:'コルビュジエの「無限成長美術館」構想を実現。螺旋状の展示動線。日本唯一のコルビュジエ作品。世界遺産。'},
+  {name:'国立代々木競技場',en:'Yoyogi National Gymnasium',year:'1961-1964',loc:'日本・東京',region:'日本',era:'brutalism',architect:'丹下健三',icon:'🏟',
+   desc:'吊り屋根構造による流動的な曲面。和の伝統とモダニズムの融合。1964年東京五輪のシンボル。20世紀建築の最高傑作の一つ。'},
+  {name:'バービカン・センター',en:'Barbican Centre',year:'1969-1982',loc:'イギリス・ロンドン',region:'ヨーロッパ',era:'brutalism',architect:'チェンバリン・パウエル・ボン',icon:'🏢',
+   desc:'ヨーロッパ最大のブルータリスト集合体。住居・劇場・美術館・学校を含む都市内都市。'},
+  {name:'ハビタット67',en:'Habitat 67',year:'1967',loc:'カナダ・モントリオール',region:'アメリカ',era:'brutalism',architect:'モシェ・サフディ',icon:'🏢',
+   desc:'354個のプレファブ・コンクリートモジュールを積み上げた実験的集合住宅。万博パビリオンから恒久住居に。'},
+  {name:'光の教会',en:'Church of the Light',year:'1989',loc:'日本・大阪',region:'日本',era:'brutalism',architect:'安藤忠雄',icon:'⛪',
+   desc:'打ちっぱなしコンクリートの壁に十字型のスリット。そこから差す光が十字架を描く。極限の抽象空間。'},
+  {name:'AT&Tビル',en:'550 Madison (AT&T Building)',year:'1978-1984',loc:'アメリカ・ニューヨーク',region:'アメリカ',era:'postmodern',architect:'フィリップ・ジョンソン',icon:'🏢',
+   desc:'「チッペンデール」トップで知られるポストモダン建築のアイコン。古典的ペディメントをオフィスビルに引用。'},
+  {name:'ビルバオ・グッゲンハイム美術館',en:'Guggenheim Museum Bilbao',year:'1991-1997',loc:'スペイン・ビルバオ',region:'ヨーロッパ',era:'postmodern',architect:'フランク・ゲーリー',icon:'🏛',
+   desc:'チタン外装の自由曲面。衰退した工業都市の再生を実現した「ビルバオ効果」。デジタル設計の先駆。'},
+  {name:'東京都庁',en:'Tokyo Metropolitan Government Building',year:'1988-1991',loc:'日本・東京',region:'日本',era:'postmodern',architect:'丹下健三',icon:'🏢',
+   desc:'ゴシック大聖堂のツインタワーを引用したポストモダン超高層。高さ243m。丹下のモダニズムからの転回を示す。'},
+  {name:'シュトゥットガルト州立美術館新館',en:'Neue Staatsgalerie',year:'1977-1984',loc:'ドイツ・シュトゥットガルト',region:'ヨーロッパ',era:'postmodern',architect:'ジェームズ・スターリング',icon:'🏛',
+   desc:'古典的ロタンダをポップな色彩で再解釈。歴史と遊びの二重コード。ポストモダン公共建築の傑作。'},
+  {name:'ユダヤ博物館ベルリン',en:'Jewish Museum Berlin',year:'1993-2001',loc:'ドイツ・ベルリン',region:'ヨーロッパ',era:'decon',architect:'リベスキンド',icon:'🏛',
+   desc:'ジグザグの平面、傾斜した壁、空虚（ヴォイド）の空間。ホロコーストの記憶を建築で体現。'},
+  {name:'CCTV本社ビル',en:'CCTV Headquarters',year:'2004-2012',loc:'中国・北京',region:'中東',era:'decon',architect:'コールハース/OMA',icon:'🏢',
+   desc:'ループ状の超高層ビル。垂直・水平・対角の構造を統合。重力に挑戦するアイコニックな造形。'},
+  {name:'ヴィトラ消防署',en:'Vitra Fire Station',year:'1991-1993',loc:'ドイツ・ヴァイル',region:'ヨーロッパ',era:'decon',architect:'ザハ・ハディド',icon:'🏛',
+   desc:'ザハの初の実現作品。鋭角的なコンクリート面が空間を切り裂く。静止した動きの表現。'},
+  {name:'シアトル中央図書館',en:'Seattle Central Library',year:'1999-2004',loc:'アメリカ・シアトル',region:'アメリカ',era:'decon',architect:'コールハース/OMA',icon:'🏛',
+   desc:'ダイヤモンド型のガラスと鉄のファサード。「本の螺旋」による連続的な書架空間。公共建築の革新。'},
+  {name:'ヘイダル・アリエフ・センター',en:'Heydar Aliyev Center',year:'2007-2012',loc:'アゼルバイジャン・バクー',region:'中東',era:'decon',architect:'ザハ・ハディド',icon:'🏛',
+   desc:'地面から立ち上がる流動的な白い曲面。直角が一切ない建築。ザハの流動的空間哲学の集大成。'},
+  {name:'国立競技場（東京）',en:'Japan National Stadium',year:'2016-2019',loc:'日本・東京',region:'日本',era:'contemporary',architect:'隈研吾',icon:'🏟',
+   desc:'「杜のスタジアム」。47都道府県の木材を使用した軒庇。周囲の神宮の森と調和する環境配慮型設計。'},
+  {name:'北京国家体育場',en:'Beijing National Stadium',year:'2003-2008',loc:'中国・北京',region:'中東',era:'contemporary',architect:'ヘルツォーク & ド・ムーロン',icon:'🏟',
+   desc:'「鳥の巣」の愛称。鉄骨の編み込み構造。中国の伝統的な陶磁器の亀裂模様に着想。'},
+  {name:'ブルジュ・ハリファ',en:'Burj Khalifa',year:'2004-2010',loc:'UAE・ドバイ',region:'中東',era:'contemporary',architect:'エイドリアン・スミス/SOM',icon:'🏢',
+   desc:'高さ828m、世界最高の建造物。Y字型平面で風荷重を軽減。砂漠の花ヒメノカリスに着想。'},
+  {name:'ボスコ・ヴェルティカーレ',en:'Bosco Verticale',year:'2009-2014',loc:'イタリア・ミラノ',region:'ヨーロッパ',era:'contemporary',architect:'ステファノ・ボエリ',icon:'🌳',
+   desc:'「垂直の森」。2棟で900本の樹木、2万本の植物。都市の生物多様性と大気浄化を実現する実験。'},
+  {name:'8ハウス',en:'8 House',year:'2006-2010',loc:'デンマーク・コペンハーゲン',region:'ヨーロッパ',era:'contemporary',architect:'BIG',icon:'🏠',
+   desc:'8の字型の集合住宅。地上から屋上まで自転車で登れるスロープ。476戸の住居+商業+オフィスの複合体。'},
+  {name:'V&Aダンディー',en:'V&A Dundee',year:'2014-2018',loc:'イギリス・ダンディー',region:'ヨーロッパ',era:'contemporary',architect:'隈研吾',icon:'🏛',
+   desc:'スコットランドの崖に着想した石とコンクリートの造形。川に突き出す船首のような形態。隈の欧州代表作。'},
+  {name:'グッゲンハイム美術館',en:'Guggenheim Museum NYC',year:'1956-1959',loc:'アメリカ・ニューヨーク',region:'アメリカ',era:'modernism',architect:'フランク・ロイド・ライト',icon:'🏛',
+   desc:'螺旋状のスロープで作品を鑑賞する革新的な美術館。逆円錐形の外観。ライト最晩年の傑作。'},
+  {name:'バルセロナ・パビリオン',en:'Barcelona Pavilion',year:'1929',loc:'スペイン・バルセロナ',region:'ヨーロッパ',era:'modernism',architect:'ミース',icon:'🏛',
+   desc:'万博ドイツ館。大理石・オニキス・ガラスの壁が自由に空間を分割。「流動する空間」の概念を実現。1986年再建。'},
+  {name:'ロンシャンの礼拝堂',en:'Ronchamp Chapel',year:'1950-1955',loc:'フランス・ロンシャン',region:'ヨーロッパ',era:'modernism',architect:'ル・コルビュジエ',icon:'⛪',
+   desc:'曲面の屋根と不規則な開口部。合理主義からの脱却を示すコルビュジエ後期の詩的傑作。光と影の聖域。'},
+  {name:'地中美術館',en:'Chichu Art Museum',year:'2004',loc:'日本・直島',region:'日本',era:'brutalism',architect:'安藤忠雄',icon:'🏛',
+   desc:'建物の大部分が地下に埋設。自然光のみで作品を鑑賞。モネ、ジェームズ・タレル、ウォルター・デ・マリアの作品を恒久展示。'},
+  {name:'住吉の長屋',en:'Row House in Sumiyoshi',year:'1976',loc:'日本・大阪',region:'日本',era:'brutalism',architect:'安藤忠雄',icon:'🏠',
+   desc:'間口3.3mの長屋を打ちっぱなしコンクリートで改築。中庭を通らないと寝室に行けない過激な住宅。安藤の出世作。'},
+  {name:'紙のカテドラル',en:'Cardboard Cathedral',year:'2013',loc:'ニュージーランド・クライストチャーチ',region:'アメリカ',era:'contemporary',architect:'坂茂',icon:'⛪',
+   desc:'地震で倒壊した大聖堂の仮設代替建築。紙管とコンテナで構築。災害支援建築の象徴的作品。'},
+  {name:'ポンピドゥー・センター・メス',en:'Centre Pompidou-Metz',year:'2006-2010',loc:'フランス・メス',region:'ヨーロッパ',era:'contemporary',architect:'坂茂',icon:'🏛',
+   desc:'中国の竹帽子に着想した木造格子屋根。六角形のチューブが3方向に突出する大胆な構造。'},
+];
+
+const GLOSSARY = [
+  {term:'フライングバットレス',en:'Flying Buttress',def:'ゴシック建築の外部支持構造。壁の外側からアーチ状に支え、薄い壁と大きな窓を可能にした。ノートルダム大聖堂が代表例。'},
+  {term:'ペンデンティブ',en:'Pendentive',def:'四角形平面の上にドームを載せるための三角形の球面。ハギア・ソフィアで完成された技術。'},
+  {term:'カンチレバー',en:'Cantilever',def:'片持ち梁。一端のみで支持される構造体。落水荘のバルコニーが代表例。近代建築で多用。'},
+  {term:'ピロティ',en:'Pilotis',def:'建物を地上から持ち上げる柱。ル・コルビュジエの近代建築五原則の一つ。地上を解放し、通風と動線を確保。'},
+  {term:'カーテンウォール',en:'Curtain Wall',def:'構造を担わない外壁。ガラスと金属フレームで構成。シーグラムビルが典型例。近代オフィスビルの標準。'},
+  {term:'リブ・ヴォールト',en:'Rib Vault',def:'交差する骨（リブ）で支えられたアーチ型天井。ゴシック建築の核心技術。構造の合理化を実現。'},
+  {term:'オーダー',en:'Order',def:'古典建築の柱の様式体系。ドリス式（簡素）、イオニア式（渦巻）、コリント式（アカンサス）、トスカナ式、コンポジット式の5種。'},
+  {term:'ペディメント',en:'Pediment',def:'神殿正面の三角形の切妻部分。新古典主義建築で多用。合衆国議事堂や大英博物館に見られる。'},
+  {term:'エンタシス',en:'Entasis',def:'柱の中央部を膨らませる視覚補正。パルテノン神殿で完成。直線に見せるための精密な曲線。'},
+  {term:'アプス',en:'Apse',def:'教会の東端に設けられた半円形の空間。祭壇が置かれる。ロマネスク・ゴシック建築の基本要素。'},
+  {term:'バシリカ',en:'Basilica',def:'長方形の身廊を列柱で区分した建築形式。ローマの公共建築からキリスト教会の基本型に転用された。'},
+  {term:'ドーム',en:'Dome',def:'半球形の天井構造。パンテオン、ハギア・ソフィア、サン・ピエトロ大聖堂など。権威と神聖さの象徴。'},
+  {term:'アーチ',en:'Arch',def:'弧状の構造要素。圧縮力で荷重を支える。ローマ人が発展させ、後の建築の基礎技術となった。'},
+  {term:'ヴォールト',en:'Vault',def:'アーチを延長した筒状・交差状の天井構造。バレル・ヴォールト、グロイン・ヴォールトなどの種類がある。'},
+  {term:'トラス',en:'Truss',def:'三角形を基本単位とする骨組み構造。橋梁や大スパン建築に使用。効率的に荷重を分散する。'},
+  {term:'プレファブリケーション',en:'Prefabrication',def:'工場で部材を製作し、現場で組み立てる工法。ハビタット67やバウハウスの理念。現代建築でも重要。'},
+  {term:'パラメトリック・デザイン',en:'Parametric Design',def:'数学的パラメータを用いてコンピュータで形態を生成する設計手法。ザハ・ハディドの作品で発展。'},
+  {term:'BIM',en:'Building Information Modeling',def:'建築の3Dデジタルモデルに情報を統合する手法。設計・施工・維持管理を一元化する現代建築の基盤技術。'},
+  {term:'ブリーズ・ソレイユ',en:'Brise-Soleil',def:'日除けのための外部ルーバー。ル・コルビュジエが熱帯建築で開発。コンクリートや金属で構成。'},
+  {term:'モジュロール',en:'Modulor',def:'ル・コルビュジエが考案した人体寸法に基づく比例体系。黄金比と人体を組み合わせた建築のスケール。'},
+  {term:'フリープラン',en:'Free Plan',def:'構造壁から解放された自由な平面計画。鉄骨・RC造で実現。近代建築五原則の一つ。'},
+  {term:'ベトン・ブリュット',en:'Beton Brut',def:'打ちっぱなしコンクリート。型枠の跡が残る素地のままの仕上げ。ブルータリズムの語源。安藤忠雄の代名詞。'},
+  {term:'二重殻ドーム',en:'Double Shell Dome',def:'内殻と外殻の二層で構成されるドーム。ブルネレスキがフィレンツェ大聖堂で発明。軽量化と構造強化を両立。'},
+  {term:'カテナリーアーチ',en:'Catenary Arch',def:'鎖が自重で描く曲線を逆さにした形のアーチ。純粋な圧縮力のみで荷重を支える。ガウディが多用。'},
+  {term:'ZEB/ZEH',en:'Zero Energy Building/House',def:'年間の一次エネルギー消費量がゼロの建築。断熱・省エネ・再生可能エネルギーで実現。現代建築の目標。'},
+];
+
+const REGIONS = [
+  {id:'europe',name:'ヨーロッパ',icon:'🇪🇺'},
+  {id:'america',name:'アメリカ',icon:'🌎'},
+  {id:'japan',name:'日本',icon:'🇯🇵'},
+  {id:'mideast',name:'中東・アジア',icon:'🌏'}
+];
+const REGION_MAP = {'ヨーロッパ':'europe','アメリカ':'america','日本':'japan','中東':'mideast'};
+
+// ============================================================
+// APP STATE
+// ============================================================
+let state = {
+  view:'timeline',
+  selectedStyle:null,
+  quizMode:'building-architect',
+  quizQ:null,
+  quizScore:{correct:0,total:0},
+  quizAnswered:false,
+  bookmarks: JSON.parse(localStorage.getItem('arch_bookmarks')||'[]')
+};
+
+function saveBookmarks(){
+  localStorage.setItem('arch_bookmarks',JSON.stringify(state.bookmarks));
+}
+function toggleBookmark(type,id){
+  const key=type+':'+id;
+  const i=state.bookmarks.indexOf(key);
+  if(i>=0) state.bookmarks.splice(i,1); else state.bookmarks.push(key);
+  saveBookmarks();
+  renderCurrentView();
+}
+function isBookmarked(type,id){return state.bookmarks.includes(type+':'+id)}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+document.querySelectorAll('.nav-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    state.view=tab.dataset.view;
+    document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-'+state.view).classList.add('active');
+    renderCurrentView();
+  });
+});
+
+function renderCurrentView(){
+  renderStats();
+  switch(state.view){
+    case 'timeline':renderTimeline();break;
+    case 'architects':renderArchitects();break;
+    case 'buildings':renderBuildings();break;
+    case 'connections':renderConnections();break;
+    case 'map':renderMap();break;
+    case 'quiz':renderQuiz();break;
+    case 'glossary':renderGlossary();break;
+    case 'bookmarks':renderBookmarks();break;
+  }
+}
+
+// ============================================================
+// TIMELINE
+// ============================================================
+function renderTimeline(){
+  const row=document.getElementById('timelineRow');
+  row.innerHTML=STYLES.map((s,i)=>`
+    <div class="era-card ${state.selectedStyle===i?'active':''}" onclick="selectStyle(${i})">
+      <div class="era-period">${s.period}</div>
+      <div class="era-name">${s.icon} ${s.name}</div>
+      <div class="era-sub">${s.context.slice(0,60)}...</div>
+      <div class="era-tags">${s.tags.map(t=>`<span class="era-tag">${t}</span>`).join('')}</div>
+    </div>
+  `).join('');
+  if(state.selectedStyle!==null) renderStyleDetail(state.selectedStyle);
+}
+
+function selectStyle(i){
+  state.selectedStyle=i;
+  renderTimeline();
+  renderStyleDetail(i);
+  document.getElementById('styleDetail').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function renderStyleDetail(i){
+  const s=STYLES[i];
+  const el=document.getElementById('styleDetail');
+  const related=ARCHITECTS.filter(a=>a.era===s.id);
+  const relBuild=BUILDINGS.filter(b=>b.era===s.id);
+  el.className='style-detail show';
+  el.innerHTML=`
+    <div class="detail-header">
+      <div>
+        <div class="detail-title">${s.icon} ${s.name}</div>
+        <div class="detail-period">${s.period}</div>
+      </div>
+      <button class="card-bookmark ${isBookmarked('style',s.id)?'bookmarked':''}" onclick="toggleBookmark('style','${s.id}')">&#9733;</button>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-section">
+        <h4>時代背景</h4>
+        <p>${s.context}</p>
+      </div>
+      <div class="detail-section">
+        <h4>構造的特徴・技術革新</h4>
+        <ul>${s.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+      </div>
+      <div class="detail-section">
+        <h4>代表的建造物</h4>
+        <ul>${relBuild.map(b=>`<li>${b.name}（${b.loc}・${b.year}）</li>`).join('')}</ul>
+      </div>
+      <div class="detail-section">
+        <h4>主要建築家</h4>
+        <ul>${related.map(a=>`<li>${a.name}（${a.en}・${a.life}）</li>`).join('')}</ul>
+      </div>
+    </div>
+    <div class="context-arrow">
+      <span class="arrow">&larr;</span>
+      <div><strong>前スタイルから:</strong> ${s.fromPrev}</div>
+    </div>
+    <div class="context-arrow">
+      <span class="arrow">&rarr;</span>
+      <div><strong>次スタイルへ:</strong> ${s.toNext}</div>
+    </div>
+  `;
+}
+
+// ============================================================
+// ARCHITECTS
+// ============================================================
+function renderArchitects(){
+  const search=document.getElementById('archSearch').value.toLowerCase();
+  const era=document.getElementById('archEraFilter').value;
+  // populate era filter
+  const sel=document.getElementById('archEraFilter');
+  if(sel.options.length<=1){
+    STYLES.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.name;sel.appendChild(o);});
+  }
+  const filtered=ARCHITECTS.filter(a=>{
+    if(era&&a.era!==era) return false;
+    if(search&&!a.name.toLowerCase().includes(search)&&!a.en.toLowerCase().includes(search)) return false;
+    return true;
+  });
+  const grid=document.getElementById('architectsGrid');
+  grid.innerHTML=filtered.map((a,idx)=>{
+    const styleName=STYLES.find(s=>s.id===a.era)?.name||'';
+    return `
+    <div class="card" data-arch-en="${encodeURIComponent(a.en)}">
+      <div class="card-header">
+        <div>
+          <div class="card-name">${a.name}</div>
+          <div class="card-info">${a.en}  |  ${a.life}  |  ${a.nation}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px">
+          <span class="card-era">${styleName}</span>
+          <button class="card-bookmark ${isBookmarked('arch',a.en)?'bookmarked':''}" data-bm-arch="${encodeURIComponent(a.en)}">&#9733;</button>
+        </div>
+      </div>
+      <div class="card-info">${a.bio.slice(0,80)}...</div>
+      <div class="card-info" style="color:var(--accent);margin-top:4px"><em>「${a.philosophy}」</em></div>
+      <div class="card-works">${a.works.map(w=>`<span class="card-work">${w}</span>`).join('')}</div>
+    </div>`;
+  }).join('');
+  // safe event binding
+  grid.querySelectorAll('[data-arch-en]').forEach(el=>{
+    const en=decodeURIComponent(el.dataset.archEn);
+    el.addEventListener('click',()=>showArchitectDetail(en));
+  });
+  grid.querySelectorAll('[data-bm-arch]').forEach(btn=>{
+    const en=decodeURIComponent(btn.dataset.bmArch);
+    btn.addEventListener('click',e=>{e.stopPropagation();toggleBookmark('arch',en);});
+  });
+}
+
+function showArchitectDetail(en){
+  const a=ARCHITECTS.find(x=>x.en===en);if(!a)return;
+  const styleName=STYLES.find(s=>s.id===a.era)?.name||'';
+  const relBuild=BUILDINGS.filter(b=>a.works.some(w=>b.name.includes(w)||w.includes(b.name)));
+  // switch to timeline view to show detail
+  state.view='timeline';
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelector('[data-view="timeline"]').classList.add('active');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-timeline').classList.add('active');
+  state.selectedStyle=null;
+  renderTimeline();
+  const el=document.getElementById('styleDetail');
+  el.className='style-detail show';
+  el.innerHTML=`
+    <div class="detail-header">
+      <div>
+        <div class="detail-title">${a.name}</div>
+        <div class="detail-period">${a.en}  |  ${a.life}  |  ${a.nation}  |  ${styleName}</div>
+      </div>
+      <button class="card-bookmark ${isBookmarked('arch',a.en)?'bookmarked':''}" onclick="toggleBookmark('arch','${a.en}')">&#9733;</button>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-section">
+        <h4>経歴</h4>
+        <p>${a.bio}</p>
+      </div>
+      <div class="detail-section">
+        <h4>建築哲学</h4>
+        <p style="font-size:16px;color:var(--accent);font-style:italic">「${a.philosophy}」</p>
+      </div>
+      <div class="detail-section">
+        <h4>代表作品</h4>
+        <ul>${a.works.map(w=>`<li>${w}</li>`).join('')}</ul>
+      </div>
+      <div class="detail-section">
+        <h4>関連建造物データ</h4>
+        <ul>${relBuild.length?relBuild.map(b=>`<li>${b.name}（${b.year}・${b.loc}）</li>`).join(''):'<li>データベースに詳細登録なし</li>'}</ul>
+      </div>
+    </div>
+  `;
+  el.scrollIntoView({behavior:'smooth'});
+}
+
+document.getElementById('archSearch').addEventListener('input',renderArchitects);
+document.getElementById('archEraFilter').addEventListener('change',renderArchitects);
+
+// ============================================================
+// BUILDINGS
+// ============================================================
+function renderBuildings(){
+  const search=document.getElementById('buildSearch').value.toLowerCase();
+  const region=document.getElementById('buildRegionFilter').value;
+  const era=document.getElementById('buildEraFilter').value;
+  // populate filters
+  const rsel=document.getElementById('buildRegionFilter');
+  if(rsel.options.length<=1){
+    REGIONS.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=r.name;rsel.appendChild(o);});
+  }
+  const esel=document.getElementById('buildEraFilter');
+  if(esel.options.length<=1){
+    STYLES.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.name;esel.appendChild(o);});
+  }
+  const filtered=BUILDINGS.filter(b=>{
+    const bRegion=REGION_MAP[b.region]||'';
+    if(region&&bRegion!==region) return false;
+    if(era&&b.era!==era) return false;
+    if(search&&!b.name.toLowerCase().includes(search)&&!b.en.toLowerCase().includes(search)&&!b.loc.toLowerCase().includes(search)) return false;
+    return true;
+  });
+  const bgrid=document.getElementById('buildingsGrid');
+  bgrid.innerHTML=filtered.map(b=>{
+    const styleName=STYLES.find(s=>s.id===b.era)?.name||'';
+    return `
+    <div class="building-card" data-build-en="${encodeURIComponent(b.en)}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div class="building-icon">${b.icon}</div>
+          <div class="building-name">${b.name}</div>
+          <div class="building-meta">${b.en}  |  ${b.year}  |  ${b.architect}</div>
+          <div class="building-loc">${b.loc} - ${styleName}</div>
+        </div>
+        <button class="card-bookmark ${isBookmarked('build',b.en)?'bookmarked':''}" data-bm-build="${encodeURIComponent(b.en)}">&#9733;</button>
+      </div>
+      <div class="building-desc">${b.desc}</div>
+    </div>`;
+  }).join('');
+  // safe event binding for buildings
+  bgrid.querySelectorAll('[data-build-en]').forEach(el=>{
+    const en=decodeURIComponent(el.dataset.buildEn);
+    el.addEventListener('click',()=>showBuildingDetail(en));
+  });
+  bgrid.querySelectorAll('[data-bm-build]').forEach(btn=>{
+    const en=decodeURIComponent(btn.dataset.bmBuild);
+    btn.addEventListener('click',e=>{e.stopPropagation();toggleBookmark('build',en);});
+  });
+}
+
+function showBuildingDetail(en){
+  const b=BUILDINGS.find(x=>x.en===en);if(!b)return;
+  const styleName=STYLES.find(s=>s.id===b.era)?.name||'';
+  const archData=ARCHITECTS.find(a=>b.architect.includes(a.name));
+  // switch to timeline view to show detail
+  state.view='timeline';
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelector('[data-view="timeline"]').classList.add('active');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-timeline').classList.add('active');
+  state.selectedStyle=null;
+  renderTimeline();
+  const el=document.getElementById('styleDetail');
+  el.className='style-detail show';
+  el.innerHTML=`
+    <div class="detail-header">
+      <div>
+        <div class="detail-title">${b.icon} ${b.name}</div>
+        <div class="detail-period">${b.en}  |  ${b.year}  |  ${styleName}</div>
+      </div>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-section">
+        <h4>概要</h4>
+        <p>${b.desc}</p>
+      </div>
+      <div class="detail-section">
+        <h4>基本情報</h4>
+        <ul>
+          <li>所在地: ${b.loc}</li>
+          <li>建築家: ${b.architect}</li>
+          <li>年代: ${b.year}</li>
+          <li>様式: ${styleName}</li>
+        </ul>
+      </div>
+      ${archData?`<div class="detail-section">
+        <h4>建築家について</h4>
+        <p><strong>${archData.name}</strong>（${archData.en}・${archData.life}）</p>
+        <p style="margin-top:6px">${archData.bio}</p>
+        <p style="color:var(--accent);font-style:italic;margin-top:6px">「${archData.philosophy}」</p>
+      </div>`:''}
+    </div>
+  `;
+  el.scrollIntoView({behavior:'smooth'});
+}
+
+document.getElementById('buildSearch').addEventListener('input',renderBuildings);
+document.getElementById('buildRegionFilter').addEventListener('change',renderBuildings);
+document.getElementById('buildEraFilter').addEventListener('change',renderBuildings);
+
+// ============================================================
+// CONNECTIONS
+// ============================================================
+function navigateToStyle(i){
+  state.view='timeline';
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelector('[data-view="timeline"]').classList.add('active');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-timeline').classList.add('active');
+  selectStyle(i);
+}
+
+function renderConnections(){
+  const el=document.getElementById('connectionsFlow');
+  el.innerHTML=STYLES.map((s,i)=>{
+    const next=STYLES[i+1];
+    return `
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:4px">
+        <div class="conn-era" onclick="navigateToStyle(${i})">
+          <div class="conn-era-name">${s.icon} ${s.name}</div>
+          <div class="conn-era-period">${s.period}</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px">${s.architects?.slice(0,3).join(', ')||s.tags.slice(0,3).join(', ')}</div>
+        </div>
+        <div style="flex:1">
+          <div class="conn-influence">${s.toNext}</div>
+        </div>
+      </div>
+      ${next?`<div style="display:flex;align-items:center;padding-left:80px">
+        <div class="conn-arrow-line"></div>
+      </div>`:''}
+    `;
+  }).join('');
+}
+
+// ============================================================
+// MAP
+// ============================================================
+function renderMap(){
+  const el=document.getElementById('mapView');
+  el.innerHTML=REGIONS.map(r=>{
+    const buildings=BUILDINGS.filter(b=>REGION_MAP[b.region]===r.id);
+    return `
+    <div class="region-card">
+      <div class="region-title"><span class="region-icon">${r.icon}</span> ${r.name}（${buildings.length}件）</div>
+      <div class="region-buildings">
+        ${buildings.map(b=>`
+          <div class="region-item">
+            <div class="region-item-name">${b.icon} ${b.name}</div>
+            <div class="region-item-info">${b.year} | ${b.architect} | ${b.loc}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+const QUIZ_MODES = [
+  {id:'building-architect',name:'建造物→建築家',desc:'建造物の建築家を当てる'},
+  {id:'architect-style',name:'建築家→様式',desc:'建築家の所属様式を当てる'},
+  {id:'building-style',name:'建造物→様式',desc:'建造物の様式を当てる'},
+  {id:'desc-building',name:'説明→建造物',desc:'説明文から建造物を当てる'},
+  {id:'philosophy-architect',name:'哲学→建築家',desc:'建築哲学から建築家を当てる'},
+];
+
+function renderQuiz(){
+  const modesEl=document.getElementById('quizModes');
+  modesEl.innerHTML=QUIZ_MODES.map(m=>`
+    <button class="quiz-mode-btn ${state.quizMode===m.id?'active':''}" onclick="state.quizMode='${m.id}';state.quizQ=null;state.quizAnswered=false;renderQuiz()">${m.name}</button>
+  `).join('');
+  const pct=state.quizScore.total?Math.round(state.quizScore.correct/state.quizScore.total*100):0;
+  document.getElementById('quizScore').innerHTML=state.quizScore.total?`正解: <strong>${state.quizScore.correct}</strong> / ${state.quizScore.total} (${pct}%)`:'';
+  if(!state.quizQ||state.quizAnswered) generateQuiz();
+  renderQuizQuestion();
+}
+
+function generateQuiz(){
+  state.quizAnswered=false;
+  const mode=state.quizMode;
+  let q,opts,answer;
+  if(mode==='building-architect'){
+    const candidates=BUILDINGS.filter(b=>b.architect&&!b.architect.includes('複数')&&!b.architect.includes('不明'));
+    const b=candidates[Math.floor(Math.random()*candidates.length)];
+    q=`「${b.name}」の建築家は？`;
+    answer=b.architect;
+    const others=new Set([answer]);
+    while(others.size<4){
+      const r=candidates[Math.floor(Math.random()*candidates.length)].architect;
+      if(r!==answer) others.add(r);
+    }
+    opts=[...others].sort(()=>Math.random()-.5);
+  } else if(mode==='architect-style'){
+    const a=ARCHITECTS[Math.floor(Math.random()*ARCHITECTS.length)];
+    q=`${a.name}（${a.en}）が属する建築様式は？`;
+    answer=STYLES.find(s=>s.id===a.era)?.name||'';
+    const others=new Set([answer]);
+    while(others.size<4){others.add(STYLES[Math.floor(Math.random()*STYLES.length)].name);}
+    opts=[...others].sort(()=>Math.random()-.5);
+  } else if(mode==='building-style'){
+    const b=BUILDINGS[Math.floor(Math.random()*BUILDINGS.length)];
+    q=`「${b.name}」はどの建築様式？`;
+    answer=STYLES.find(s=>s.id===b.era)?.name||'';
+    const others=new Set([answer]);
+    while(others.size<4){others.add(STYLES[Math.floor(Math.random()*STYLES.length)].name);}
+    opts=[...others].sort(()=>Math.random()-.5);
+  } else if(mode==='desc-building'){
+    const b=BUILDINGS[Math.floor(Math.random()*BUILDINGS.length)];
+    q=`次の説明に当てはまる建造物は？\n「${b.desc.slice(0,100)}...」`;
+    answer=b.name;
+    const others=new Set([answer]);
+    while(others.size<4){others.add(BUILDINGS[Math.floor(Math.random()*BUILDINGS.length)].name);}
+    opts=[...others].sort(()=>Math.random()-.5);
+  } else {
+    const a=ARCHITECTS[Math.floor(Math.random()*ARCHITECTS.length)];
+    q=`「${a.philosophy}」は誰の建築哲学？`;
+    answer=a.name;
+    const others=new Set([answer]);
+    while(others.size<4){others.add(ARCHITECTS[Math.floor(Math.random()*ARCHITECTS.length)].name);}
+    opts=[...others].sort(()=>Math.random()-.5);
+  }
+  state.quizQ={q,opts,answer};
+}
+
+function renderQuizQuestion(){
+  if(!state.quizQ) return;
+  const {q,opts,answer}=state.quizQ;
+  const area=document.getElementById('quizArea');
+  area.innerHTML=`
+    <div class="quiz-type-label">${QUIZ_MODES.find(m=>m.id===state.quizMode)?.desc||''}</div>
+    <div class="quiz-q">${q.replace(/\n/g,'<br>')}</div>
+    <div class="quiz-opts">
+      ${opts.map((o,i)=>`<div class="quiz-opt" data-idx="${i}">${o}</div>`).join('')}
+    </div>
+    ${state.quizAnswered?`<div class="quiz-controls"><button class="quiz-next" onclick="state.quizQ=null;renderQuiz()">次の問題</button></div>`:''}
+  `;
+  // attach click handlers safely (no inline string escaping issues)
+  area.querySelectorAll('.quiz-opt').forEach(el=>{
+    el.addEventListener('click',function(){
+      answerQuiz(this,opts[parseInt(this.dataset.idx)],answer);
+    });
+  });
+}
+
+function answerQuiz(el,chosen,answer){
+  if(state.quizAnswered) return;
+  state.quizAnswered=true;
+  state.quizScore.total++;
+  if(chosen===answer){
+    state.quizScore.correct++;
+    el.classList.add('correct');
+  } else {
+    el.classList.add('wrong');
+    document.querySelectorAll('.quiz-opt').forEach(o=>{
+      if(o.textContent===answer) o.classList.add('correct');
+    });
+  }
+  const pct=state.quizScore.total?Math.round(state.quizScore.correct/state.quizScore.total*100):0;
+  document.getElementById('quizScore').innerHTML=`正解: <strong>${state.quizScore.correct}</strong> / ${state.quizScore.total} (${pct}%)`;
+  // add next button
+  const area=document.getElementById('quizArea');
+  if(!area.querySelector('.quiz-controls')){
+    area.insertAdjacentHTML('beforeend',`<div class="quiz-controls"><button class="quiz-next" onclick="state.quizQ=null;renderQuiz()">次の問題</button><button class="quiz-reset" onclick="state.quizScore={correct:0,total:0};state.quizQ=null;renderQuiz()">リセット</button></div>`);
+  }
+}
+
+// ============================================================
+// GLOSSARY
+// ============================================================
+function renderGlossary(){
+  const search=document.getElementById('glossSearch').value.toLowerCase();
+  const filtered=GLOSSARY.filter(g=>{
+    if(!search) return true;
+    return g.term.toLowerCase().includes(search)||g.en.toLowerCase().includes(search)||g.def.toLowerCase().includes(search);
+  });
+  document.getElementById('glossaryGrid').innerHTML=filtered.map(g=>`
+    <div class="glossary-item">
+      <div class="glossary-term">${g.term}</div>
+      <div class="glossary-en">${g.en}</div>
+      <div class="glossary-def">${g.def}</div>
+    </div>
+  `).join('');
+}
+document.getElementById('glossSearch').addEventListener('input',renderGlossary);
+
+// ============================================================
+// BOOKMARKS
+// ============================================================
+function renderBookmarks(){
+  const el=document.getElementById('bookmarksContent');
+  if(!state.bookmarks.length){
+    el.innerHTML='<div class="bookmark-empty"><div class="empty-icon">&#9733;</div>保存済みのアイテムはありません。<br>各カードの &#9733; をタップして保存できます。</div>';
+    return;
+  }
+  let html='<div class="cards-grid">';
+  state.bookmarks.forEach(key=>{
+    const [type,id]=key.split(':');
+    if(type==='style'){
+      const s=STYLES.find(x=>x.id===id);
+      if(s) html+=`<div class="card" onclick="navigateToStyle(${STYLES.indexOf(s)})">
+        <div class="card-header"><div class="card-name">${s.icon} ${s.name}</div><button class="card-bookmark bookmarked" onclick="event.stopPropagation();toggleBookmark('style','${s.id}')">&#9733;</button></div>
+        <div class="card-info">${s.period}</div></div>`;
+    } else if(type==='arch'){
+      const a=ARCHITECTS.find(x=>x.en===id);
+      if(a) html+=`<div class="card" data-bm-click-arch="${encodeURIComponent(a.en)}">
+        <div class="card-header"><div class="card-name">${a.name}</div><button class="card-bookmark bookmarked" data-bm-rm-arch="${encodeURIComponent(a.en)}">&#9733;</button></div>
+        <div class="card-info">${a.en} | ${a.life}</div></div>`;
+    } else if(type==='build'){
+      const b=BUILDINGS.find(x=>x.en===id);
+      if(b) html+=`<div class="card" data-bm-click-build="${encodeURIComponent(b.en)}">
+        <div class="card-header"><div class="card-name">${b.icon} ${b.name}</div><button class="card-bookmark bookmarked" data-bm-rm-build="${encodeURIComponent(b.en)}">&#9733;</button></div>
+        <div class="card-info">${b.year} | ${b.loc}</div></div>`;
+    }
+  });
+  html+='</div>';
+  el.innerHTML=html;
+  // safe event binding for bookmarks
+  el.querySelectorAll('[data-bm-click-arch]').forEach(c=>{
+    const en=decodeURIComponent(c.dataset.bmClickArch);
+    c.addEventListener('click',()=>showArchitectDetail(en));
+  });
+  el.querySelectorAll('[data-bm-rm-arch]').forEach(btn=>{
+    const en=decodeURIComponent(btn.dataset.bmRmArch);
+    btn.addEventListener('click',e=>{e.stopPropagation();toggleBookmark('arch',en);});
+  });
+  el.querySelectorAll('[data-bm-click-build]').forEach(c=>{
+    const en=decodeURIComponent(c.dataset.bmClickBuild);
+    c.addEventListener('click',()=>showBuildingDetail(en));
+  });
+  el.querySelectorAll('[data-bm-rm-build]').forEach(btn=>{
+    const en=decodeURIComponent(btn.dataset.bmRmBuild);
+    btn.addEventListener('click',e=>{e.stopPropagation();toggleBookmark('build',en);});
+  });
+}
+
+// ============================================================
+// BACK TO TOP
+// ============================================================
+window.addEventListener('scroll',()=>{
+  const btn=document.getElementById('backToTop');
+  if(window.scrollY>300) btn.classList.add('show'); else btn.classList.remove('show');
+},{passive:true});
+
+// ============================================================
+// STATS
+// ============================================================
+function renderStats(){
+  const bar=document.getElementById('statsBar');
+  bar.innerHTML=`
+    <div class="stat-chip"><strong>${STYLES.length}</strong> 様式</div>
+    <div class="stat-chip"><strong>${ARCHITECTS.length}</strong> 建築家</div>
+    <div class="stat-chip"><strong>${BUILDINGS.length}</strong> 建造物</div>
+    <div class="stat-chip"><strong>${GLOSSARY.length}</strong> 用語</div>
+    <div class="stat-chip"><strong>${state.bookmarks.length}</strong> 保存</div>
+  `;
+  // Update counts in section titles
+  const tc=document.getElementById('timelineCount');if(tc)tc.textContent=`(${STYLES.length})`;
+  const ac=document.getElementById('archCount');if(ac)ac.textContent=`(${ARCHITECTS.length})`;
+  const bc=document.getElementById('buildCount');if(bc)bc.textContent=`(${BUILDINGS.length})`;
+  const gc=document.getElementById('glossCount');if(gc)gc.textContent=`(${GLOSSARY.length})`;
+}
+
+// ============================================================
+// KEYBOARD NAVIGATION
+// ============================================================
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return;
+  const views=['timeline','architects','buildings','connections','map','quiz','glossary','bookmarks'];
+  const idx=views.indexOf(state.view);
+  if(e.key==='ArrowRight'&&idx<views.length-1){
+    document.querySelector(`[data-view="${views[idx+1]}"]`).click();
+  } else if(e.key==='ArrowLeft'&&idx>0){
+    document.querySelector(`[data-view="${views[idx-1]}"]`).click();
+  }
+});
+
+// ============================================================
+// INIT
+// ============================================================
+renderStats();
+renderTimeline();
+</script>
+</body>
+</html>
